@@ -122,9 +122,11 @@ static void session(const char* binary) {
     EXPECT(host.handle("new") && !host.handle("a") && host.frame_now() == 12);
     host.request("timeline.play");
     const double from = host.frame_now();
+    const auto start = std::chrono::steady_clock::now();
     std::this_thread::sleep_for(std::chrono::milliseconds(250));
     host.poll();
-    EXPECT(std::fabs(host.frame_now() - from - 6) < 1.5);
+    const double to = host.frame_now(), seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+    EXPECT(std::fabs(to - from - seconds * 24) < 1.5);  // a busy machine sleeps longer
 
     // Calls to ourselves take the same way as calls from a phone.
     EXPECT(host.request("host.pick").error.code == "unknown");
