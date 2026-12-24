@@ -1,18 +1,11 @@
-/target
-dist/*.xcframework
-swift/MotionStageClient/Artifacts/*.xcframework
-swift/**/.build/
-swift/**/.swiftpm/
 dist/
-
-.vscode/
+__pycache__/
+.pytest_cache/
 .DS_Store
-python/.venv/
-python/.pytest_cache/
-python/**/__pycache__/
-
-# Companion UI (React): ignore deps; the built dist/ is committed so the Rust
-# crate's rust_embed `#[folder = "ui/dist"]` compiles without a Node toolchain.
-crates/motionstage-server/ui/node_modules/
-crates/motionstage-server/ui/.vite/
-*.tsbuildinfo
+build/
+.venv/
+*.egg-info/
+# The app is private and has its own repository. Nothing of it belongs in here.
+/ios/
+*.xcodeproj/
+xcuserdata/

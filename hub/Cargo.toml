@@ -1,0 +1,42 @@
+[package]
+name = "motionstage"
+version = "3.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "MotionStage hub: shared state, rig maths, takes and video for virtual cameras"
+
+[[bin]]
+name = "motionstage"
+path = "src/main.rs"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+bytes = "1"
+glam = "0.30"
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+qrcode = { version = "0.14", default-features = false }
+rcgen = "0.13"
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+socket2 = "0.5"
+tokio = { version = "1", features = ["net", "io-util", "io-std", "rt-multi-thread", "macros", "time", "sync", "signal"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+mdns-sd = "0.13"
+openh264 = "0.9"
+
+[profile.release]
+lto = "thin"
+strip = true

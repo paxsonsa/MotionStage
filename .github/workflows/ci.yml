@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, ubuntu-22.04, windows-2022]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: hub
+      - uses: astral-sh/setup-uv@v6
+      - name: Versions agree
+        run: python3 scripts/check_versions.py
+      - name: Hub tests
+        run: cargo test --locked
+        working-directory: hub
+      - name: Build the hub the other tests talk to
+        run: cargo build --release --locked
+        working-directory: hub
+      - name: C++ client
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE="$PWD/build"
+          cmake --build build --config Release
+          exe=../hub/target/release/motionstage
+          [ "$RUNNER_OS" = Windows ] && exe=$exe.exe
+          MOTIONSTAGE_HUB=$exe build/client_test
+        working-directory: cpp
+      - name: Python tests
+        run: uv run --with pytest --with aioquic python -m pytest -q
+        working-directory: python

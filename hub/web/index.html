@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MotionStage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<div id="desk">
+  <div id="top">
+    <div id="see"></div>
+    <div id="slot"><button id="slate"></button><b id="tc"></b></div>
+    <div id="hub"></div>
+    <button id="go" aria-label="Record"></button>
+    <div id="door">
+      <button id="halt" data-do="halt" aria-label="Stop recording" data-tip="Stop (R)"></button>
+      <button id="back" data-do="live" data-tip="Back to live (L)"><span><small></small><b></b></span><em></em><i><canvas></canvas><u class="cam"></u></i></button>
+    </div>
+  </div>
+  <div id="pics">
+    <div id="guides"></div>
+    <div id="frame"></div>
+    <div id="wipe" role="slider" aria-label="Move the edge between the two takes"></div>
+    <button id="before" class="turn" data-do="take:-1"></button>
+    <button id="after" class="turn" data-do="take:1"></button>
+    <div id="tools"></div>
+    <div id="empty" hidden></div>
+  </div>
+  <div id="strip">
+    <div id="play3">
+      <button data-do="march:-1" data-tip="One frame back (left arrow)" aria-label="One frame back"><svg width="15" height="14" viewBox="0 0 15 14" fill="#fff"><path d="M13 1h2v12h-2zM10 1v12L0 7z"/></svg></button>
+      <button id="play" data-do="play" aria-label="Play"></button>
+      <button data-do="march:1" data-tip="One frame ahead (right arrow)" aria-label="One frame ahead"><svg width="15" height="14" viewBox="0 0 15 14" fill="#fff"><path d="M0 1h2v12H0zM5 1v12l10-6z"/></svg></button>
+    </div>
+    <div id="time" role="slider" aria-label="Time in the take"></div>
+    <div id="nums"></div>
+  </div>
+  <div id="line"></div>
+  <div id="row">
+    <button id="every" class="ib" data-do="day" data-tip="All takes (D)" aria-label="All takes"></button>
+    <div id="shots"><div class="head" id="shothead"></div><div id="tiles"></div></div>
+    <div class="head" id="camhead"></div>
+    <div id="cams"></div>
+  </div>
+  <div id="side"></div>
+  <div id="under"><svg id="chart" role="img" aria-label="The connection of each device over the last half hour"></svg><div id="set"></div></div>
+  <div id="mon" hidden></div>
+  <div id="card" hidden></div>
+  <div id="day">
+    <div id="dayhead"><label id="look" data-tip="Find a shot, a word from a note, a lens (/)"><input id="find" type="search" aria-label="Find a take" autocomplete="off"></label><div id="filters"></div></div>
+    <div id="wall"></div>
+  </div>
+  <div id="bar" hidden></div>
+  <div id="gone"></div>
+  <div id="full" class="room" hidden></div>
+  <div id="toast" role="status" hidden></div>
+  <div id="pop" hidden></div>
+  <div id="tip" role="tooltip" hidden></div>
+</div>
+<script src="icons.js"></script>
+<script src="link.js"></script>
+<script src="pictures.js"></script>
+<script src="stage.js"></script>
+<script src="view.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
