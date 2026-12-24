@@ -24,7 +24,7 @@ ring = "0.17"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-socket2 = "0.5"
+socket2 = "0.6"
 tokio = { version = "1", features = ["net", "io-util", "io-std", "rt-multi-thread", "macros", "time", "sync", "signal"] }
 
 [target.'cfg(unix)'.dependencies]
