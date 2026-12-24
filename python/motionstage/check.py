@@ -16,15 +16,11 @@ import sys
 import time
 
 from .device import Device
-from .link import CallFailed, LinkClosed
+from .link import _now, CallFailed, LinkClosed
 
 OK, FIX, NOTE = "ok", "FIX", "note"
 Finding = collections.namedtuple("Finding", "level about text")
 WELL_KNOWN = ("focal", "focus", "fstop", "sensor")
-
-
-def _now():
-    return time.monotonic_ns() // 1000
 
 
 class Checker:

@@ -64,7 +64,7 @@ def test_motion_reaches_the_host_and_the_device_clock_comes_back(s):
 
     s.until(lambda: seen and seen[-1].position[0] > 0.9, every=push)
     assert seen[-1].handle == s.host.handles["cam1"]
-    lag = time.monotonic_ns() // 1000 - seen[-1].t
+    lag = time.perf_counter_ns() // 1000 - seen[-1].t
     assert 0 < lag < 50_000
 
 

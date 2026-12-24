@@ -53,7 +53,11 @@ fn bind(port: u16) -> std::io::Result<UdpSocket> {
         let _ = s.set_recv_buffer_size(2 << 20);
         Ok(s.into())
     };
-    go(true).or_else(|_: std::io::Error| go(false))
+    go(true).or_else(|e: std::io::Error| match e.kind() {
+        // Windows would let us have the IPv4 half of a port whose other half belongs to another hub.
+        std::io::ErrorKind::AddrInUse => Err(e),
+        _ => go(false),
+    })
 }
 
 fn server_config(hub: &Hub) -> Result<ServerConfig> {
@@ -361,4 +365,18 @@ async fn send_frame(c: Connection, f: Frame, out: Arc<Outbox>) {
     };
     work.await;
     out.arrived(f.handle, f.seq, c.rtt());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn two_hubs_never_share_a_port() {
+        let first = bind(0).unwrap();
+        let port = first.local_addr().unwrap().port();
+        assert_eq!(bind(port).unwrap_err().kind(), std::io::ErrorKind::AddrInUse);
+        drop(first);
+        bind(port).unwrap();
+    }
 }

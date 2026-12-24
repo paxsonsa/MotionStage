@@ -41,7 +41,8 @@ class CallFailed(RuntimeError):
 
 
 def _now():
-    return time.monotonic_ns() // 1000
+    # time.monotonic would do, but before Python 3.13 it only moves every 16 ms on Windows.
+    return time.perf_counter_ns() // 1000
 
 
 class Link:

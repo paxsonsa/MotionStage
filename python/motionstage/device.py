@@ -13,6 +13,7 @@ import time
 import urllib.parse
 import uuid
 
+from .link import _now
 from .quic import QuicLink
 
 
@@ -37,7 +38,7 @@ class Device(QuicLink):
 
     def pose(self, position, rotation=(0.0, 0.0, 0.0, 1.0), t=None):
         self._seq += 1
-        self.send_pose(0, self._seq, time.monotonic_ns() // 1000 if t is None else t, position, rotation)
+        self.send_pose(0, self._seq, _now() if t is None else t, position, rotation)
 
 
 def _orbit(url):
