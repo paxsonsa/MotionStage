@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-from conftest import HUB, ROOT
+from conftest import EXE, HUB, ROOT
 from motionstage import CallFailed, Host, HubProcess
 from motionstage.check import FIX, check
 from motionstage.host import camera
@@ -126,7 +126,7 @@ BROKEN = {
     ("silent",): {"Calls"},
     ("blank",): {"Picture"},
 }
-CPP = pathlib.Path(os.environ.get("MOTIONSTAGE_CPP_HOST", ROOT / "cpp/build/tiny_host"))
+CPP = pathlib.Path(os.environ.get("MOTIONSTAGE_CPP_HOST", ROOT / ("cpp/build/tiny_host" + EXE)))
 EXAMPLES = {"python": [sys.executable, str(ROOT / "examples/tiny_host.py")], "cpp": [str(CPP)]}
 
 

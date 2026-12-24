@@ -8,7 +8,8 @@ from motionstage import Device, Host, HubProcess
 from motionstage.host import camera
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-HUB = pathlib.Path(os.environ.get("MOTIONSTAGE_HUB", ROOT / "hub/target/release/motionstage"))
+EXE = ".exe" if os.name == "nt" else ""
+HUB = pathlib.Path(os.environ.get("MOTIONSTAGE_HUB", ROOT / ("hub/target/release/motionstage" + EXE)))
 
 
 class Session:

@@ -37,10 +37,13 @@ jobs:
       - name: Hub tests
         run: cargo test --locked
         working-directory: hub
+      # From here on each step runs even if the tests before it failed, so one run shows everything that is wrong.
       - name: Build the hub the other tests talk to
+        if: ${{ !cancelled() }}
         run: cargo build --release --locked
         working-directory: hub
       - name: C++ client
+        if: ${{ !cancelled() }}
         run: |
           cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE="$PWD/build"
           cmake --build build --config Release
@@ -49,5 +52,6 @@ jobs:
           MOTIONSTAGE_HUB=$exe build/client_test
         working-directory: cpp
       - name: Python tests
+        if: ${{ !cancelled() }}
         run: uv run --with pytest --with aioquic python -m pytest -q
         working-directory: python

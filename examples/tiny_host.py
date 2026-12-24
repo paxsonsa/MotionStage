@@ -17,6 +17,8 @@ sys.path.insert(0, str(ROOT / "python"))
 from motionstage import Host, HubProcess  # noqa: E402
 from motionstage.host import camera  # noqa: E402
 
+HUB = os.environ.get("MOTIONSTAGE_HUB", ROOT / "hub/target/release" / ("motionstage.exe" if os.name == "nt" else "motionstage"))
+
 W, H = 192, 108
 
 
@@ -49,7 +51,7 @@ def draw(position, rotation, focal, sensor=36.0):
 
 def main():
     data = pathlib.Path(os.environ.get("MOTIONSTAGE_DATA", ROOT / "dist/tiny_host"))
-    hub = HubProcess(os.environ.get("MOTIONSTAGE_HUB", ROOT / "hub/target/release/motionstage"), name="Tiny host", data_dir=data)
+    hub = HubProcess(HUB, name="Tiny host", data_dir=data)
     host = Host("Tiny host", hub.info)
     host.publish("Checkers", {"cam": camera("Camera", aspect=W / H)}, {"fps": 24, "start": 1, "end": 240},
                  str(data / "takes"), can=[])

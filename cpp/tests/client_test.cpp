@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
 #include <string>
 #include <thread>
 
@@ -28,7 +29,9 @@ static bool near(const V3& a, const V3& b) {
 
 static void json() {
     Json j;
-    EXPECT(Json::parse(R"( {"b":[1,-2.5,3e2,0.1,1766440000,123456789012345678,1e-7],"a":{"x":null,"y":true},"s":"a\"\\\n\u00e9\ud83c\udfa5"} )", j));
+    // Microsoft's compiler cannot take a raw string inside a macro.
+    const char* text = R"( {"b":[1,-2.5,3e2,0.1,1766440000,123456789012345678,1e-7],"a":{"x":null,"y":true},"s":"a\"\\\n\u00e9\ud83c\udfa5"} )";
+    EXPECT(Json::parse(text, j));
     EXPECT(j["b"][1].number() == -2.5 && j["b"][2].number() == 300 && j["b"][3].number() == 0.1);
     EXPECT(j["b"][5].number() == 123456789012345678.0 && j["b"][6].number() == 1e-7);
     EXPECT(j["a"]["y"].boolean() && j["a"]["x"].is_null() && j["no"]["such"][3].is_null() && j["no"].number(7) == 7);
@@ -84,11 +87,10 @@ static void space() {
 static void session(const char* binary) {
     Hub hub;
     EXPECT(hub.start({"/no/such/hub"}).code == "start" && !hub.running());
-    const char* tmp = std::getenv("TMPDIR");
     HubOptions o;
     o.binary = binary;
     o.name = "C++ \"test\"";
-    o.data_dir = std::string(tmp ? tmp : "/tmp") + "/motionstage-cpp-test";
+    o.data_dir = (std::filesystem::temp_directory_path() / "motionstage-cpp-test").string();
     o.port = 0;
     o.extra = {"--no-discovery"};
     const Error e = hub.start(o);

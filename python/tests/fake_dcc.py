@@ -17,6 +17,8 @@ from motionstage import Host, HubProcess  # noqa: E402
 from motionstage.host import camera  # noqa: E402
 from desk import Desk  # noqa: E402
 
+HUB = os.environ.get("MOTIONSTAGE_HUB", ROOT / "hub/target/release" / ("motionstage.exe" if os.name == "nt" else "motionstage"))
+
 
 
 def somebody_at_the_hub_page(page):
@@ -38,7 +40,7 @@ def somebody_at_the_hub_page(page):
 
 
 with tempfile.TemporaryDirectory() as tmp:
-    hub = HubProcess(os.environ.get("MOTIONSTAGE_HUB", ROOT / "hub/target/release/motionstage"), data_dir=tmp, port=0, extra=["--no-discovery"])
+    hub = HubProcess(HUB, data_dir=tmp, port=0, extra=["--no-discovery"])
     host = Host("FakeDCC", hub.info)
     host.publish("shot.fake", {"cam1": camera("Camera"), "cam2": camera("Witness")}, {"fps": 24, "start": 1, "end": 240}, tmp + "/takes", ["pick"])
     host.on_call = lambda m, p, who: {"hit": True, "depth": 3.0, "name": "Wall"}

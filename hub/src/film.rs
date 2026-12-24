@@ -315,9 +315,15 @@ mod tests {
         let frames: Vec<u32> = (2..10).chain(14..40).collect();
         for &f in &frames {
             let (w, h) = if f == 20 { (320, 180) } else { (640, 360) };
-            film.add(&Arc::new(picture(w, h, f as u64)), f);
+            let raw = Arc::new(picture(w, h, f as u64));
+            // A slow encoder is right to skip some, but this test is about where they land. So wait for room.
+            let start = std::time::Instant::now();
+            while film.last != Some(f) {
+                assert!(start.elapsed() < Duration::from_secs(20), "the film thread is stuck");
+                film.add(&raw, f);
+                std::thread::sleep(Duration::from_millis(2));
+            }
             film.add(&Arc::new(picture(w, h, 99)), f); // a second picture in the same frame is one too many
-            std::thread::sleep(Duration::from_millis(40)); // as fast as a camera, or the encoder is right to skip some
         }
         let (tx, rx) = mpsc::channel();
         film.finish(45, move |ok| tx.send(ok).unwrap());
