@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 566" width="840" height="566" role="img" aria-label="The calls between a plugin and the hub, grouped into scene, motion, video, requests and takes.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style><defs><marker id="host-api-motion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fmotion" d="M0 0L10 5L0 10z"/></marker><marker id="host-api-video" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fvideo" d="M0 0L10 5L0 10z"/></marker><marker id="host-api-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fcontrol" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="840" height="566" rx="6"/>
+<rect class="box" x="20" y="20" width="130" height="526" rx="3"/>
+<text class="t" x="85.0" y="270.0" text-anchor="middle">Your plugin</text>
+<text class="s" x="85.0" y="290.0" text-anchor="middle">on the DCC's</text>
+<text class="s" x="85.0" y="308.0" text-anchor="middle">main thread</text>
+<rect class="hub" x="690" y="20" width="130" height="526" rx="3"/>
+<text class="t on" x="755.0" y="270.0" text-anchor="middle">Hub</text>
+<text class="ons" x="755.0" y="290.0" text-anchor="middle">a separate</text>
+<text class="ons" x="755.0" y="308.0" text-anchor="middle">process</text>
+<text class="t" x="172" y="44">Scene</text>
+<text class="s" x="172" y="70">cameras, objects and their values</text>
+<text class="k" x="668" y="70" text-anchor="end">publish, put, drop</text>
+<path class="control" d="M154 78H686" marker-end="url(#host-api-control)"/>
+<text class="t" x="172" y="112">Motion and settings</text>
+<text class="s" x="172" y="138">where each subject is now</text>
+<text class="k" x="668" y="138" text-anchor="end">take_poses</text>
+<path class="motion" d="M690 146H154" marker-end="url(#host-api-motion)"/>
+<text class="s" x="172" y="168">values that changed</text>
+<text class="k" x="668" y="168" text-anchor="end">on_patch</text>
+<path class="control" d="M690 176H154" marker-end="url(#host-api-control)"/>
+<text class="s" x="172" y="198">changes made in the DCC</text>
+<text class="k" x="668" y="198" text-anchor="end">send_pose, put</text>
+<path class="motion" d="M154 206H686" marker-end="url(#host-api-motion)"/>
+<text class="t" x="172" y="240">Video</text>
+<text class="s" x="172" y="266">cameras that need video</text>
+<text class="k" x="668" y="266" text-anchor="end">stage["views"]</text>
+<path class="control" d="M690 274H154" marker-end="url(#host-api-control)"/>
+<text class="s" x="172" y="296">a rendered picture</text>
+<text class="k" x="668" y="296" text-anchor="end">send_pixels</text>
+<path class="video" d="M154 304H686" marker-end="url(#host-api-video)"/>
+<text class="t" x="172" y="338">Requests from devices</text>
+<text class="s" x="172" y="364">for example tap to focus</text>
+<text class="k" x="668" y="364" text-anchor="end">on_call</text>
+<path class="control" d="M690 372H154" marker-end="url(#host-api-control)"/>
+<text class="s" x="172" y="394">the answer</text>
+<text class="k" x="668" y="394" text-anchor="end">return</text>
+<path class="control" d="M154 402H686" marker-end="url(#host-api-control)"/>
+<text class="t" x="172" y="436">Takes</text>
+<text class="s" x="172" y="462">a finished take</text>
+<text class="k" x="668" y="462" text-anchor="end">take.get</text>
+<path class="control" d="M154 470H686" marker-end="url(#host-api-control)"/>
+<text class="s" x="172" y="492">poses and settings for every frame</text>
+<text class="k" x="668" y="492" text-anchor="end"></text>
+<path class="motion" d="M690 500H154" marker-end="url(#host-api-motion)"/>
+</svg>

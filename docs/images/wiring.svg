@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" width="840" height="440" role="img" aria-label="Wiring of the example board: servos on pins 9, 10 and 11 with their own 5 volt supply, knobs on A0 and A1, a normally closed stop switch on pin 2.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style>
+<rect class="bg" width="840" height="440" rx="6"/>
+<rect class="box" x="340" y="40" width="160" height="370" rx="3"/>
+<text class="t" x="420" y="66" text-anchor="middle">Arduino Uno</text>
+<text class="s" x="420" y="84" text-anchor="middle">5 V board</text>
+<path class="red" d="M340 100H236V216"/>
+<path class="red" d="M190 134H236M190 216H236"/>
+<path class="motion" d="M190 152H340"/>
+<path class="motion" d="M190 234H340"/>
+<path class="ink" d="M190 170H270V368H190M190 252H270M270 296H340"/>
+<path class="motion" d="M190 350H340"/>
+<circle class="fred" cx="236" cy="134" r="3.5"/>
+<circle class="fink" cx="270" cy="252" r="3.5"/>
+<circle class="fink" cx="270" cy="296" r="3.5"/>
+<rect class="box" x="40" y="120" width="150" height="64" rx="3"/>
+<text class="t" x="54" y="149.0">Knob 0</text>
+<text class="s" x="54" y="168.0">10k</text>
+<rect class="box" x="40" y="202" width="150" height="64" rx="3"/>
+<text class="t" x="54" y="231.0">Knob 1</text>
+<text class="s" x="54" y="250.0">10k</text>
+<rect class="box" x="40" y="326" width="150" height="64" rx="3"/>
+<text class="t" x="54" y="355.0">Stop switch</text>
+<text class="s" x="54" y="374.0">normally closed</text>
+<circle class="fink" cx="340" cy="100" r="4"/>
+<text class="k" x="352" y="104.5">5V</text>
+<circle class="fink" cx="340" cy="152" r="4"/>
+<text class="k" x="352" y="156.5">A0</text>
+<circle class="fink" cx="340" cy="234" r="4"/>
+<text class="k" x="352" y="238.5">A1</text>
+<circle class="fink" cx="340" cy="296" r="4"/>
+<text class="k" x="352" y="300.5">GND</text>
+<circle class="fink" cx="340" cy="350" r="4"/>
+<text class="k" x="352" y="354.5">2</text>
+<path class="motion" d="M500 104H650"/>
+<path class="red" d="M600 122H650"/>
+<path class="ink" d="M572 140H650"/>
+<path class="motion" d="M500 184H650"/>
+<path class="red" d="M600 202H650"/>
+<path class="ink" d="M572 220H650"/>
+<path class="motion" d="M500 264H650"/>
+<path class="red" d="M600 282H650"/>
+<path class="ink" d="M572 300H650"/>
+<path class="red" d="M600 122V356H650"/>
+<path class="ink" d="M572 140V386H650"/>
+<path class="ink" d="M500 386H572"/>
+<circle class="fred" cx="600" cy="202" r="3.5"/>
+<circle class="fred" cx="600" cy="282" r="3.5"/>
+<circle class="fink" cx="572" cy="220" r="3.5"/>
+<circle class="fink" cx="572" cy="300" r="3.5"/>
+<circle class="fink" cx="572" cy="386" r="3.5"/>
+<rect class="box" x="650" y="90" width="150" height="64" rx="3"/>
+<text class="t" x="664" y="119.0">Pitch</text>
+<text class="s" x="664" y="138.0">servo</text>
+<rect class="box" x="650" y="170" width="150" height="64" rx="3"/>
+<text class="t" x="664" y="199.0">Roll</text>
+<text class="s" x="664" y="218.0">servo</text>
+<rect class="box" x="650" y="250" width="150" height="64" rx="3"/>
+<text class="t" x="664" y="279.0">Heave</text>
+<text class="s" x="664" y="298.0">servo</text>
+<rect class="box" x="650" y="338" width="150" height="64" rx="3"/>
+<text class="t" x="664" y="367.0">5 V supply</text>
+<text class="s" x="664" y="386.0">for the servos only</text>
+<text x="643" y="351" text-anchor="end">+</text>
+<text x="643" y="381" text-anchor="end">-</text>
+<circle class="fink" cx="500" cy="104" r="4"/>
+<text class="k" x="488" y="108.5" text-anchor="end">9</text>
+<circle class="fink" cx="500" cy="184" r="4"/>
+<text class="k" x="488" y="188.5" text-anchor="end">10</text>
+<circle class="fink" cx="500" cy="264" r="4"/>
+<text class="k" x="488" y="268.5" text-anchor="end">11</text>
+<circle class="fink" cx="500" cy="386" r="4"/>
+<text class="k" x="488" y="390.5" text-anchor="end">GND</text>
+<path class="motion" d="M40 60h20"/>
+<text class="s" x="67" y="64">signal</text>
+<path class="red" d="M120 60h20"/>
+<text class="s" x="147" y="64">5 V</text>
+<path class="ink" d="M184 60h20"/>
+<text class="s" x="211" y="64">ground</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-label="Walk forward and the camera moves. Hold, and it stays while you walk back. Release, walk forward again, and it continues from where it was.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style><defs><marker id="hold-motion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fmotion" d="M0 0L10 5L0 10z"/></marker><marker id="hold-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fcontrol" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="840" height="300" rx="6"/>
+<text class="t" x="20" y="38">1. Move</text>
+<rect class="zone" x="20" y="54" width="260" height="104" rx="3"/>
+<text class="s" x="32" y="74">Your room</text>
+<rect class="zone" x="20" y="168" width="260" height="112" rx="3"/>
+<text class="s" x="32" y="188">The scene</text>
+<rect class="ghost" x="51" y="98" width="38" height="22" rx="4"/>
+<rect class="fink" x="131" y="98" width="38" height="22" rx="4"/>
+<path class="motion" d="M93 109H127" marker-end="url(#hold-motion)"/>
+<text class="s" x="70" y="142" text-anchor="middle">start</text>
+<text class="s" x="150" y="142" text-anchor="middle">now</text>
+<path class="edge" d="M50 252h200M70 247v10M150 247v10M230 247v10"/>
+<path class="ghost" d="M56 210h19v18h-19zM75 216l9-6v18l-9-6z"/>
+<path class="motion" d="M93 219H127" marker-end="url(#hold-motion)"/>
+<path class="fink" d="M136 210h19v18h-19zM155 216l9-6v18l-9-6z"/>
+<text class="t" x="290" y="38">2. Hold and walk back</text>
+<rect class="zone" x="290" y="54" width="260" height="104" rx="3"/>
+<text class="s" x="302" y="74">Your room</text>
+<rect class="zone" x="290" y="168" width="260" height="112" rx="3"/>
+<text class="s" x="302" y="188">The scene</text>
+<rect class="ghost" x="401" y="98" width="38" height="22" rx="4"/>
+<rect class="fink" x="321" y="98" width="38" height="22" rx="4"/>
+<path class="control dash" d="M397 109H363" marker-end="url(#hold-control)"/>
+<text class="s" x="420" y="142" text-anchor="middle">start</text>
+<text class="s" x="340" y="142" text-anchor="middle">now</text>
+<path class="edge" d="M320 252h200M340 247v10M420 247v10M500 247v10"/>
+<text class="s" x="442" y="224">stays</text>
+<path class="fink" d="M406 210h19v18h-19zM425 216l9-6v18l-9-6z"/>
+<text class="t" x="560" y="38">3. Release and continue</text>
+<rect class="zone" x="560" y="54" width="260" height="104" rx="3"/>
+<text class="s" x="572" y="74">Your room</text>
+<rect class="zone" x="560" y="168" width="260" height="112" rx="3"/>
+<text class="s" x="572" y="188">The scene</text>
+<rect class="ghost" x="591" y="98" width="38" height="22" rx="4"/>
+<rect class="fink" x="671" y="98" width="38" height="22" rx="4"/>
+<path class="motion" d="M633 109H667" marker-end="url(#hold-motion)"/>
+<text class="s" x="610" y="142" text-anchor="middle">start</text>
+<text class="s" x="690" y="142" text-anchor="middle">now</text>
+<path class="edge" d="M590 252h200M610 247v10M690 247v10M770 247v10"/>
+<path class="ghost" d="M676 210h19v18h-19zM695 216l9-6v18l-9-6z"/>
+<path class="motion" d="M713 219H747" marker-end="url(#hold-motion)"/>
+<path class="fink" d="M756 210h19v18h-19zM775 216l9-6v18l-9-6z"/>
+</svg>

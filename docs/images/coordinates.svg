@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 336" width="840" height="336" role="img" aria-label="The stage is Y up and right handed in metres. Blender is Z up and right handed. Unreal is Z up, left handed and in centimetres.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style><defs><marker id="coordinates-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fink" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="840" height="336" rx="6"/>
+<rect class="zone" x="20" y="20" width="260" height="296" rx="3"/>
+<text class="t" x="36" y="46">MotionStage</text>
+<text class="s" x="36" y="66">Y up, right handed, metres</text>
+<text class="s" x="36" y="84">Cameras look along -Z</text>
+<path class="ink" d="M138 200H214" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="222" y="205">X</text>
+<path class="ink" d="M138 200V120" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="146" y="128">Y</text>
+<path class="ink" d="M138 200L88 242" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="72" y="248">Z</text>
+<text class="s" x="36" y="280">A stage position is</text>
+<text class="k" x="36" y="299">x, y, z</text>
+<rect class="zone" x="290" y="20" width="260" height="296" rx="3"/>
+<text class="t" x="306" y="46">Blender</text>
+<text class="s" x="306" y="66">Z up, right handed, metres</text>
+<text class="s" x="306" y="84">Cameras look along their -Z</text>
+<path class="ink" d="M408 200H484" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="492" y="205">X</text>
+<path class="ink" d="M408 200V120" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="416" y="128">Z</text>
+<path class="ink" d="M408 200L458 158" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="464" y="160">Y</text>
+<text class="s" x="306" y="280">A stage position becomes</text>
+<text class="k" x="306" y="299">x, -z, y</text>
+<rect class="zone" x="560" y="20" width="260" height="296" rx="3"/>
+<text class="t" x="576" y="46">Unreal Engine</text>
+<text class="s" x="576" y="66">Z up, left handed, centimetres</text>
+<text class="s" x="576" y="84">Cameras look along their +X</text>
+<path class="ink" d="M678 200H754" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="762" y="205">Y</text>
+<path class="ink" d="M678 200V120" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="686" y="128">Z</text>
+<path class="ink" d="M678 200L728 158" marker-end="url(#coordinates-ink)"/>
+<text class="t" x="734" y="160">X</text>
+<text class="s" x="576" y="280">A stage position becomes</text>
+<text class="k" x="576" y="299">-100 z, 100 x, 100 y</text>
+</svg>

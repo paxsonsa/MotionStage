@@ -94,7 +94,7 @@ def test_the_code_in_the_readme(tmp_path, monkeypatch, capsys):
         return code.replace(what, with_)
 
     def run():
-        exec(fill_in(host, "/somewhere/that/stays", (tmp_path / "data").as_posix()), names)
+        exec(fill_in(host, "/path/to/hub-data", (tmp_path / "data").as_posix()), names)
 
     t = threading.Thread(target=run, daemon=True)
     t.start()
@@ -119,7 +119,7 @@ def test_the_code_in_the_readme(tmp_path, monkeypatch, capsys):
     for i in range(20):
         d.pose((i / 10, 0, 0))
         time.sleep(0.01)
-    until(lambda: said.append(capsys.readouterr().out) or "Somebody moved the lamp to" in "".join(said))
+    until(lambda: said.append(capsys.readouterr().out) or "Lamp moved to" in "".join(said))
     d.close()
     names["host"].close()
     t.join(5)

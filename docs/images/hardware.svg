@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 200" width="840" height="200" role="img" aria-label="Object motion goes from the DCC through the hub and a Raspberry Pi to an Arduino that moves servos. Knob values go the other way.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style><defs><marker id="hardware-motion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fmotion" d="M0 0L10 5L0 10z"/></marker><marker id="hardware-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fcontrol" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="840" height="200" rx="6"/>
+<rect class="box" x="20" y="30" width="116" height="110" rx="3"/>
+<text class="t" x="78.0" y="72.0" text-anchor="middle">DCC</text>
+<text class="s" x="78.0" y="92.0" text-anchor="middle">An object</text>
+<text class="s" x="78.0" y="110.0" text-anchor="middle">in the scene</text>
+<rect class="hub" x="222" y="30" width="96" height="110" rx="3"/>
+<text class="t on" x="270.0" y="90.0" text-anchor="middle">Hub</text>
+<rect class="box" x="424" y="30" width="124" height="110" rx="3"/>
+<text class="t" x="486.0" y="72.0" text-anchor="middle">bridge.py</text>
+<text class="s" x="486.0" y="92.0" text-anchor="middle">Raspberry Pi</text>
+<text class="s" x="486.0" y="110.0" text-anchor="middle">or a computer</text>
+<rect class="box" x="642" y="30" width="178" height="110" rx="3"/>
+<text class="t" x="731.0" y="63.0" text-anchor="middle">Arduino</text>
+<text class="s" x="731.0" y="83.0" text-anchor="middle">Servos for pitch, roll</text>
+<text class="s" x="731.0" y="101.0" text-anchor="middle">and heave, two knobs,</text>
+<text class="s" x="731.0" y="119.0" text-anchor="middle">a stop switch</text>
+<path class="motion" d="M136 68H218" marker-end="url(#hardware-motion)"/>
+<path class="control" d="M222 106H140" marker-end="url(#hardware-control)"/>
+<text class="s" x="179.0" y="60" text-anchor="middle">motion</text>
+<text class="s" x="179.0" y="124" text-anchor="middle">knob value</text>
+<path class="motion" d="M318 68H420" marker-end="url(#hardware-motion)"/>
+<path class="control" d="M424 106H322" marker-end="url(#hardware-control)"/>
+<text class="s" x="371.0" y="60" text-anchor="middle">motion</text>
+<text class="s" x="371.0" y="124" text-anchor="middle">knob value</text>
+<path class="motion" d="M548 68H638" marker-end="url(#hardware-motion)"/>
+<path class="control" d="M642 106H552" marker-end="url(#hardware-control)"/>
+<text class="s" x="595.0" y="60" text-anchor="middle">positions</text>
+<text class="s" x="595.0" y="124" text-anchor="middle">knob value</text>
+<text x="179" y="172" text-anchor="middle">TCP</text>
+<text x="371" y="172" text-anchor="middle">QUIC, network</text>
+<text x="595" y="172" text-anchor="middle">USB serial</text>
+</svg>

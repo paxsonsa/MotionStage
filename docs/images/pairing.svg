@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 326" width="840" height="326" role="img" aria-label="Three ways to connect: with a code, by asking on the hub page, and with a token from an earlier connection.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style><defs><marker id="pairing-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fcontrol" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="840" height="326" rx="6"/>
+<rect class="zone" x="20" y="20" width="260" height="286" rx="3"/>
+<text class="t" x="36" y="46">With the pairing code</text>
+<path class="edge" d="M70 92V294M230 92V294"/>
+<rect class="box" x="36" y="64" width="68" height="28" rx="3"/>
+<text class="s" x="70.0" y="82.0" text-anchor="middle">Device</text>
+<rect class="hub" x="196" y="64" width="68" height="28" rx="3"/>
+<text class="ons" x="230.0" y="82.0" text-anchor="middle">Hub</text>
+<path class="control" d="M70 128H227" marker-end="url(#pairing-control)"/>
+<text class="k" x="150" y="120" text-anchor="middle">hello + code</text>
+<path class="control" d="M230 170H73" marker-end="url(#pairing-control)"/>
+<text class="k" x="150" y="162" text-anchor="middle">welcome + token</text>
+<text class="s" x="150" y="208" text-anchor="middle">calls, patches, poses</text>
+<text class="s" x="150" y="226" text-anchor="middle">and pictures follow</text>
+<rect class="zone" x="290" y="20" width="260" height="286" rx="3"/>
+<text class="t" x="306" y="46">Without a code</text>
+<path class="edge" d="M340 92V294M500 92V294"/>
+<rect class="box" x="306" y="64" width="68" height="28" rx="3"/>
+<text class="s" x="340.0" y="82.0" text-anchor="middle">Device</text>
+<rect class="hub" x="466" y="64" width="68" height="28" rx="3"/>
+<text class="ons" x="500.0" y="82.0" text-anchor="middle">Hub</text>
+<path class="control" d="M340 128H497" marker-end="url(#pairing-control)"/>
+<text class="k" x="420" y="120" text-anchor="middle">hello + ask</text>
+<path class="control" d="M500 166H343" marker-end="url(#pairing-control)"/>
+<text class="k" x="420" y="158" text-anchor="middle">waiting</text>
+<text class="s" x="420" y="183" text-anchor="middle">every second</text>
+<text x="420" y="216" text-anchor="middle">someone answers</text>
+<text x="420" y="233" text-anchor="middle">on the hub page</text>
+<path class="control" d="M500 270H343" marker-end="url(#pairing-control)"/>
+<text class="k" x="420" y="262" text-anchor="middle">welcome + token</text>
+<text class="s" x="420" y="287" text-anchor="middle">or denied</text>
+<rect class="zone" x="560" y="20" width="260" height="286" rx="3"/>
+<text class="t" x="576" y="46">With a saved token</text>
+<path class="edge" d="M610 92V294M770 92V294"/>
+<rect class="box" x="576" y="64" width="68" height="28" rx="3"/>
+<text class="s" x="610.0" y="82.0" text-anchor="middle">Device</text>
+<rect class="hub" x="736" y="64" width="68" height="28" rx="3"/>
+<text class="ons" x="770.0" y="82.0" text-anchor="middle">Hub</text>
+<path class="control" d="M610 128H767" marker-end="url(#pairing-control)"/>
+<text class="k" x="690" y="120" text-anchor="middle">hello + token</text>
+<path class="control" d="M770 170H613" marker-end="url(#pairing-control)"/>
+<text class="k" x="690" y="162" text-anchor="middle">welcome</text>
+<text class="s" x="690" y="208" text-anchor="middle">calls, patches, poses</text>
+<text class="s" x="690" y="226" text-anchor="middle">and pictures follow</text>
+</svg>

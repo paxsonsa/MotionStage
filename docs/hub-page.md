@@ -1,33 +1,45 @@
-# How the hub page is designed
+# Hub page design
 
-The page in `hub/web` is one screen in a browser on the stage computer. The live picture fills it and the takes of the current shot sit below. It does four jobs and only shows the controls for the one you are doing. The way to all takes is a square grid button that always sits first in the row of takes and is as tall as they are.
+This document describes how the hub page in `hub/web` is organized, for anyone who changes it. The [filming guide](filming.md#the-hub-page) explains how to use it.
 
-| Moment | On screen |
+The page is a single screen for a browser on the stage computer. The live picture fills most of it, with the takes of the current shot below. The controls depend on the state of the page:
+
+| State | On screen |
 |---|---|
-| Live | picture, camera values, next take, clock, Record, this shot's takes, the cameras |
-| Nothing connected | the live page as it always is, with the pairing code on a panel over the picture. Record is an empty ring until a device moves a camera |
-| Recording | the same with a red block and red frame, Stop |
-| A take ended | a small card with Play, Circle and Note that leaves by itself |
-| Review, one take | its picture in a white frame, film strip, note, Compare, Big screen, Send to Blender, the small live picture |
-| Review, two takes | both pictures side by side or one over the other, one timeline, the small live picture |
-| Review, all takes | search, filters, every shot by day, the small live picture |
-| Trouble | what is wrong, what to do, the takes it hurt, a chart of every device |
-| Stage | who moves which camera, the pairing code, hub settings behind a button |
-| Big screen | a second window with only the picture and big text |
+| Live | Picture, camera values, next take, clock, Record, takes of this shot, cameras |
+| No device paired | The live page with the pairing code over the picture. Record is an empty ring until a device moves a camera, and clicking it says what is missing |
+| Recording | The live page with a red slate, a red frame and Stop |
+| Take ended | A small card with Play, Circle and Note, which disappears by itself |
+| Review, one take | The take's picture, film strip, note, Compare, Big screen, Send to DCC and a small live picture |
+| Review, two takes | Both pictures side by side or as an overlay, one timeline and a small live picture |
+| Review, all takes | Search, filters, all shots by day and a small live picture |
+| Connection problems | What is wrong, how to fix it, which takes are affected and a chart for each device |
+| Stage | Who operates which camera, the pairing code and the hub settings |
+| Big screen | A second window with only the picture and large text |
 
-Live is black. Review is gray, with a white tab that says Review, and nothing in it starts a recording. The small live picture in the corner is the way back. When somebody records, that corner turns red and gets a stop button, so you can keep looking at an old take while a new one is made. R goes back to live and starts recording.
+## Live and review
 
-The playback keys follow RV. Space plays, left and right go one frame, up plays backwards. `[` and `]` go to the take before and after, which is where we differ, because RV uses them for in and out points. `{` and `}` go to the shot before and after and open its circled take, or its last take if none is circled.
+Live has a black background and review a gray one, with a tab that says Review. No control in review starts a recording, except the R key, which returns to live first.
 
-The navigation keys have buttons too, except playing backwards. Frame buttons sit beside play, arrows beside the picture name the take they open, and two small arrows above the takes name the shots. Hover one of these to see its key.
+The small live picture stays visible in review. Clicking it returns to live. It turns red and shows a stop button while a recording is running, so you can review an old take during a new one.
 
-Actions are icons. Pointing at one shows its name and key, and holding it does the same on a touch screen. One icon means one thing everywhere. Names, numbers, times and notes stay as text. A word stays next to an icon where a press has consequences or where something is wrong, like Forget, Restart hub or "link lost". Live and Review stay as words too. A shot and take look like the boxes on a slate, `24B | 5`.
+## Keyboard
 
-The general word is DCC. Wherever the hub knows which one is connected it uses the name, so the send button says "Blender" or "Houdini".
+Space and the arrow keys work as in RV, a review player that is common in visual effects. Space plays, Left and Right move one frame, and Up plays backwards. `[` and `]` go to the previous and next take. In RV they set the in and out points. `{` and `}` go to the previous and next shot and open its circled take, or the last take if none is circled.
 
-A few things to know:
+Every navigation key except reverse playback also has a button, and the button's tooltip shows the key.
 
-- The takes folder opens in Finder. You choose it in the 3D software, because the takes belong to its file.
-- Undo covers circling, renaming and removing takes. Sending a take to Blender and forgetting a device have no undo here. Blender's own undo takes care of the first.
-- Restart hub only shows when the 3D software can start the hub again. Stop hub is always there.
-- The page only opens on the computer the hub runs on.
+## Icons and text
+
+- Actions are icons with a tooltip that shows the name and the key. On touch screens, press and hold shows the tooltip.
+- Each icon has one meaning everywhere.
+- Actions that can interrupt or disconnect devices, such as Forget and Restart hub, also have a text label. So do warnings.
+- Shot and take are shown like the boxes on a slate, `24B | 5`.
+- Text uses the name of the connected DCC. When none is connected, it says "your 3D software".
+
+## Rules
+
+- The takes folder is set in the DCC, because takes are saved with the scene file. The page can open the folder but can't change it.
+- Undo covers circling, renaming and removing takes. It does not cover sending a take to the DCC or removing a device.
+- Restart hub is only shown when the host supports it. The page hides Restart hub and Stop hub during a recording.
+- The hub only serves the page on its own computer.

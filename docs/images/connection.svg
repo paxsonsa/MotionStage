@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" width="840" height="350" role="img" aria-label="One QUIC connection holds a control stream, pose datagrams and one stream per picture. A lost packet only delays the picture it belongs to.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style><defs><marker id="connection-motion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fmotion" d="M0 0L10 5L0 10z"/></marker><marker id="connection-video" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fvideo" d="M0 0L10 5L0 10z"/></marker><marker id="connection-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fcontrol" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="840" height="350" rx="6"/>
+<rect class="box" x="20" y="20" width="84" height="310" rx="3"/>
+<text class="t" x="62.0" y="180.0" text-anchor="middle">Device</text>
+<rect class="hub" x="736" y="20" width="84" height="310" rx="3"/>
+<text class="t on" x="778.0" y="180.0" text-anchor="middle">Hub</text>
+<rect class="zone" x="112" y="20" width="616" height="310" rx="3"/>
+<text class="s" x="128" y="44">One QUIC connection, one UDP port</text>
+<text class="t" x="128" y="80">Control stream</text>
+<text class="s" x="128" y="98">reliable, in order</text>
+<path class="control" d="M290 86H716" marker-end="url(#connection-control)" marker-start="url(#connection-control)"/>
+<rect class="box" x="330" y="74" width="70" height="24" rx="3"/>
+<text class="k" x="365" y="90" text-anchor="middle">hello</text>
+<rect class="box" x="420" y="74" width="70" height="24" rx="3"/>
+<text class="k" x="455" y="90" text-anchor="middle">welcome</text>
+<rect class="box" x="520" y="74" width="70" height="24" rx="3"/>
+<text class="k" x="555" y="90" text-anchor="middle">call</text>
+<rect class="box" x="610" y="74" width="70" height="24" rx="3"/>
+<text class="k" x="645" y="90" text-anchor="middle">patch</text>
+<text class="t" x="128" y="150">Datagrams</text>
+<text class="s" x="128" y="168">poses, not resent</text>
+<path class="motion" d="M290 156H716" marker-end="url(#connection-motion)" marker-start="url(#connection-motion)"/>
+<rect class="box" x="322" y="144" width="28" height="24" rx="3"/>
+<rect class="box" x="368" y="144" width="28" height="24" rx="3"/>
+<rect class="box" x="414" y="144" width="28" height="24" rx="3"/>
+<rect class="zone" x="460" y="144" width="28" height="24" rx="3"/>
+<rect class="ghost" x="460" y="144" width="28" height="24"/>
+<text class="s" x="474" y="188" text-anchor="middle">lost</text>
+<rect class="box" x="506" y="144" width="28" height="24" rx="3"/>
+<rect class="box" x="552" y="144" width="28" height="24" rx="3"/>
+<rect class="box" x="598" y="144" width="28" height="24" rx="3"/>
+<rect class="box" x="644" y="144" width="28" height="24" rx="3"/>
+<text class="t" x="128" y="232">Picture streams</text>
+<text class="s" x="128" y="250">one for each picture</text>
+<path class="video" d="M716 225H294" marker-end="url(#connection-video)"/>
+<rect class="box" x="384" y="214" width="24" height="22" rx="3"/>
+<rect class="box" x="412" y="214" width="24" height="22" rx="3"/>
+<rect class="box" x="440" y="214" width="24" height="22" rx="3"/>
+<rect class="box" x="468" y="214" width="24" height="22" rx="3"/>
+<rect class="box" x="496" y="214" width="24" height="22" rx="3"/>
+<rect class="box" x="524" y="214" width="24" height="22" rx="3"/>
+<text class="haloz" x="560" y="230">complete</text>
+<text class="k haloz" x="340" y="230" text-anchor="middle">101</text>
+<path class="video" d="M716 259H294" marker-end="url(#connection-video)"/>
+<rect class="box" x="384" y="248" width="24" height="22" rx="3"/>
+<rect class="box" x="412" y="248" width="24" height="22" rx="3"/>
+<rect class="box" x="440" y="248" width="24" height="22" rx="3"/>
+<rect class="box" x="496" y="248" width="24" height="22" rx="3"/>
+<rect class="box" x="524" y="248" width="24" height="22" rx="3"/>
+<rect class="zone" x="466" y="248" width="28" height="22" rx="3"/>
+<rect class="ghost" x="468" y="248" width="24" height="22"/>
+<text class="haloz" x="560" y="264">one packet resent</text>
+<text class="k haloz" x="340" y="264" text-anchor="middle">102</text>
+<path class="video" d="M716 293H294" marker-end="url(#connection-video)"/>
+<rect class="box" x="384" y="282" width="24" height="22" rx="3"/>
+<rect class="box" x="412" y="282" width="24" height="22" rx="3"/>
+<rect class="box" x="440" y="282" width="24" height="22" rx="3"/>
+<rect class="box" x="468" y="282" width="24" height="22" rx="3"/>
+<rect class="box" x="496" y="282" width="24" height="22" rx="3"/>
+<rect class="box" x="524" y="282" width="24" height="22" rx="3"/>
+<text class="haloz" x="560" y="298">complete</text>
+<text class="k haloz" x="340" y="298" text-anchor="middle">103</text>
+</svg>

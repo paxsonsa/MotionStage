@@ -50,8 +50,9 @@ def main():
 
     out = fresh("motionstage-cpp", ROOT / "cpp")
     copy_hub(out / "bin")
-    for doc in ("PROTOCOL.md", "docs/dcc-guide.md"):
-        shutil.copy2(ROOT / doc, out)
+    (out / "docs/images").mkdir(parents=True)
+    for doc in ("PROTOCOL.md", "docs/dcc-guide.md", *(p.relative_to(ROOT) for p in (ROOT / "docs/images").glob("*.svg"))):
+        shutil.copy2(ROOT / doc, out / doc)
     print(shutil.make_archive(str(DIST / ("motionstage-cpp-%s-%s-%s" % (VERSION, SYSTEM, MACHINE))), "zip", DIST, out.name))
 
 

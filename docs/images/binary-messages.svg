@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" width="840" height="368" role="img" aria-label="Byte layout of the control frame, the pose sample, the picture and the raw pixels.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style>
+<rect class="bg" width="840" height="368" rx="6"/>
+<text class="t" x="20" y="32">Control stream and host TCP</text>
+<text class="s" x="820" y="32" text-anchor="end">5 bytes, then the body</text>
+<rect class="box" x="20" y="42" width="131.1" height="42" rx="0"/>
+<text class="k" x="85.6" y="60" text-anchor="middle">length</text>
+<text class="s" x="85.6" y="77" text-anchor="middle">u32</text>
+<rect class="box" x="151.1" y="42" width="78.7" height="42" rx="0"/>
+<text class="k" x="190.5" y="60" text-anchor="middle">kind</text>
+<text class="s" x="190.5" y="77" text-anchor="middle">u8</text>
+<rect class="box" x="229.8" y="42" width="590.2" height="42" rx="0"/>
+<text class="k" x="524.9" y="60" text-anchor="middle">body</text>
+<text class="s" x="524.9" y="77" text-anchor="middle">length - 1 bytes</text>
+<text class="t" x="20" y="120">Pose sample, kind 2</text>
+<text class="s" x="820" y="120" text-anchor="end">44 bytes after the kind</text>
+<rect class="box" x="20" y="130" width="75.9" height="42" rx="0"/>
+<text class="k" x="57.9" y="148" text-anchor="middle">handle</text>
+<text class="s" x="57.9" y="165" text-anchor="middle">u16</text>
+<rect class="box" x="95.9" y="130" width="75.9" height="42" rx="0"/>
+<text class="k" x="133.8" y="148" text-anchor="middle">flags</text>
+<text class="s" x="133.8" y="165" text-anchor="middle">u16</text>
+<rect class="box" x="171.7" y="130" width="96.6" height="42" rx="0"/>
+<text class="k" x="220.0" y="148" text-anchor="middle">seq</text>
+<text class="s" x="220.0" y="165" text-anchor="middle">u32</text>
+<rect class="box" x="268.3" y="130" width="137.9" height="42" rx="0"/>
+<text class="k" x="337.2" y="148" text-anchor="middle">t</text>
+<text class="s" x="337.2" y="165" text-anchor="middle">u64</text>
+<rect class="box" x="406.2" y="130" width="179.3" height="42" rx="0"/>
+<text class="k" x="495.9" y="148" text-anchor="middle">x  y  z</text>
+<text class="s" x="495.9" y="165" text-anchor="middle">3 x f32</text>
+<rect class="box" x="585.5" y="130" width="234.5" height="42" rx="0"/>
+<text class="k" x="702.8" y="148" text-anchor="middle">qx  qy  qz  qw</text>
+<text class="s" x="702.8" y="165" text-anchor="middle">4 x f32</text>
+<text class="t" x="20" y="208">Picture, kind 3</text>
+<text class="s" x="820" y="208" text-anchor="end">21 bytes with the kind, then H.264</text>
+<rect class="box" x="20" y="218" width="65.0" height="42" rx="0"/>
+<text class="k" x="52.5" y="236" text-anchor="middle">kind</text>
+<text class="s" x="52.5" y="253" text-anchor="middle">u8</text>
+<rect class="box" x="85.0" y="218" width="91.1" height="42" rx="0"/>
+<text class="k" x="130.6" y="236" text-anchor="middle">seq</text>
+<text class="s" x="130.6" y="253" text-anchor="middle">u32</text>
+<rect class="box" x="176.1" y="218" width="71.5" height="42" rx="0"/>
+<text class="k" x="211.9" y="236" text-anchor="middle">handle</text>
+<text class="s" x="211.9" y="253" text-anchor="middle">u16</text>
+<rect class="box" x="247.6" y="218" width="65.0" height="42" rx="0"/>
+<text class="k" x="280.2" y="236" text-anchor="middle">codec</text>
+<text class="s" x="280.2" y="253" text-anchor="middle">u8</text>
+<rect class="box" x="312.7" y="218" width="65.0" height="42" rx="0"/>
+<text class="k" x="345.2" y="236" text-anchor="middle">flags</text>
+<text class="s" x="345.2" y="253" text-anchor="middle">u8</text>
+<rect class="box" x="377.7" y="218" width="65.0" height="42" rx="0"/>
+<text class="k" x="410.2" y="236" text-anchor="middle">w</text>
+<text class="s" x="410.2" y="253" text-anchor="middle">u16</text>
+<rect class="box" x="442.8" y="218" width="65.0" height="42" rx="0"/>
+<text class="k" x="475.3" y="236" text-anchor="middle">h</text>
+<text class="s" x="475.3" y="253" text-anchor="middle">u16</text>
+<rect class="box" x="507.8" y="218" width="117.1" height="42" rx="0"/>
+<text class="k" x="566.3" y="236" text-anchor="middle">t</text>
+<text class="s" x="566.3" y="253" text-anchor="middle">u64</text>
+<rect class="box" x="624.9" y="218" width="195.1" height="42" rx="0"/>
+<text class="k" x="722.4" y="236" text-anchor="middle">NAL units</text>
+<text class="s" x="722.4" y="253" text-anchor="middle">H.264</text>
+<text class="t" x="20" y="296">Raw pixels, kind 4</text>
+<text class="s" x="820" y="296" text-anchor="end">16 bytes after the kind, then the pixels</text>
+<rect class="box" x="20" y="306" width="75.9" height="42" rx="0"/>
+<text class="k" x="57.9" y="324" text-anchor="middle">handle</text>
+<text class="s" x="57.9" y="341" text-anchor="middle">u16</text>
+<rect class="box" x="95.9" y="306" width="75.9" height="42" rx="0"/>
+<text class="k" x="133.8" y="324" text-anchor="middle">format</text>
+<text class="s" x="133.8" y="341" text-anchor="middle">u8</text>
+<rect class="box" x="171.7" y="306" width="69.0" height="42" rx="0"/>
+<text class="k" x="206.2" y="324" text-anchor="middle">flags</text>
+<text class="s" x="206.2" y="341" text-anchor="middle">u8</text>
+<rect class="box" x="240.7" y="306" width="69.0" height="42" rx="0"/>
+<text class="k" x="275.2" y="324" text-anchor="middle">w</text>
+<text class="s" x="275.2" y="341" text-anchor="middle">u16</text>
+<rect class="box" x="309.7" y="306" width="69.0" height="42" rx="0"/>
+<text class="k" x="344.1" y="324" text-anchor="middle">h</text>
+<text class="s" x="344.1" y="341" text-anchor="middle">u16</text>
+<rect class="box" x="378.6" y="306" width="124.1" height="42" rx="0"/>
+<text class="k" x="440.7" y="324" text-anchor="middle">t</text>
+<text class="s" x="440.7" y="341" text-anchor="middle">u64</text>
+<rect class="box" x="502.8" y="306" width="317.2" height="42" rx="0"/>
+<text class="k" x="661.4" y="324" text-anchor="middle">pixels</text>
+<text class="s" x="661.4" y="341" text-anchor="middle">w x h x 4 bytes</text>
+</svg>

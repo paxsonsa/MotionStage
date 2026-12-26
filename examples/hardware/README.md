@@ -1,105 +1,124 @@
-# Motion bases, knobs and other hardware
+# Connecting hardware
 
-This connects an Arduino to a stage, in both directions.
+This example connects an Arduino to MotionStage in both directions:
 
-- **Scene to machine.** Pick an object, like a car. When it leans, climbs or hits a bump, the motion base does too.
-- **Machine to scene.** Turn a knob and a value in the scene follows, like the steering of that car.
+- A motion base with three servos follows an object in the scene, such as a car. It copies the object's pitch, roll and heave (movement up and down).
+- Two knobs control values in the scene, such as the car's steering.
 
-An Arduino cannot join a stage by itself. The connection is encrypted QUIC, and that is too much for a small chip. So a computer speaks for it over USB. That can be a Raspberry Pi next to the machine, or the computer your scene is on.
+An Arduino doesn't have the resources for an encrypted QUIC connection, so `bridge.py` connects it to the hub over USB. The bridge runs on a Raspberry Pi next to the motion base, or on the computer with the DCC.
 
-```
-scene  <-->  hub  <-- network -->  bridge.py on a Pi  <-- USB -->  buck.ino  <-->  servos, knobs, stop switch
-```
+![Object motion goes from the DCC through the hub and the bridge to the Arduino. Knob values go the other way](../../docs/images/hardware.svg)
 
-This has not run on a real board yet. The sketch compiles for an Uno and a Nano ESP32, and the tests run it on a computer with a pretend serial port. Start with the servos on your desk and nothing attached to them.
+> **Warning:** This example is for small desktop models. Test it with nothing attached to the servos first, and read [Safety](#safety) before you build anything larger.
 
-## Try it with nothing plugged in
+| File | Contents |
+|---|---|
+| `bridge.py` | Connects the hub to the Arduino |
+| `buck/buck.ino` | The Arduino sketch. A buck is a model or seat that is mounted on a motion base |
+| `road.py` | An example host with a car on a bumpy road |
 
-You need Rust, [uv](https://docs.astral.sh/uv/), and this repository. `road.py` pretends to be 3D software with a car in it. It prints a link.
+## Trying it without hardware
+
+You need Python 3.9 or newer, [Rust](https://rustup.rs) and [uv](https://docs.astral.sh/uv/). Clone the [MotionStage repository](https://github.com/paxsonsa/MotionStage) and run all commands in its top folder. Build the hub and start the example host, which prints a pairing link:
 
 ```bash
 (cd hub && cargo build --release)
 python3 examples/hardware/road.py
 ```
 
-Give the link to the bridge in a second terminal. The quotes matter.
+Start the bridge with that link in a second terminal. Keep the quotes around the link.
 
 ```bash
-uv run --with "aioquic>=1.9.1" python examples/hardware/bridge.py "motionstage://..." --follow Car --front=-z --up y
+uv run --python ">=3.10" --with "aioquic>=1.9.1" python examples/hardware/bridge.py \
+    "motionstage://..." --follow Car --front=-z --up y
 ```
 
-Without a board it draws the three axes:
+Without a board, the bridge shows the three axes in the terminal:
 
 ```
 pitch [------------|--------]   roll [----------|----------]   heave [--------|------------]
 ```
 
-## Wire the board
+## Wiring
 
-Open `buck/buck.ino` in the Arduino IDE and upload it. It needs no library. The pins are at the top of the file.
+![Three servos on pins 9, 10 and 11 with their own 5 V supply, two knobs on A0 and A1, and a stop switch on pin 2](../../docs/images/wiring.svg)
 
-| Pin | Goes to |
+| Pin | Connection |
 |---|---|
-| 9, 10, 11 | The signal wires of the servos for pitch, roll and heave |
-| A0, A1 | The middle legs of two 10k knobs. Their outer legs go to ground and to the voltage your board runs on, 5 V on an Uno and 3.3 V on most newer ones |
-| 2 | One side of the stop switch. The other side goes to ground |
+| 9, 10, 11 | Signal wires of the servos for pitch, roll and heave |
+| A0, A1 | Middle legs of two 10k potentiometers. The outer legs go to ground and to the board's logic voltage |
+| 2 | Stop switch. The other side goes to ground |
 
-Give the servos their own 5 V supply and connect its ground to the ground of the board. USB is too weak for three servos.
+- **Logic voltage.** The diagram shows a 5 V board such as the Uno. Many newer boards, including the Nano ESP32, use 3.3 V. On those, connect the knobs to the 3.3 V pin. 5 V on an analog pin can destroy the board.
+- **Servo power.** Give the servos their own 5 V supply and connect its ground to the board's ground. Don't connect the supply's 5 V to the board's 5V pin. USB can't power three servos.
+- **Stop switch.** Use a normally closed switch, so that a broken wire also stops the motion base. To test without a switch, connect pin 2 to ground. The servos don't move while pin 2 is open.
+- **ESP32.** Plain ESP32 boards use pins 9 to 11 for memory. Use 25, 26 and 27 for the servos, 34 and 35 for the knobs and 33 for the stop switch.
 
-The stop switch has to be a normally closed one, so a broken wire counts as a stop. No switch yet? Put a wire from pin 2 to ground. Without it, the board thinks somebody pressed stop and does not move.
+Set the pins at the top of `buck/buck.ino`, then upload it with the Arduino IDE. It needs no libraries and compiles for the Uno and the Nano ESP32.
 
-A plain ESP32 board needs other pins, because its memory uses 9 to 11. Try servos on 25, 26 and 27, knobs on 34 and 35, and the stop switch on 33. Nobody has compiled it for one yet.
+## Safety
 
-## Run it on a Raspberry Pi
+The sketch limits the speed, starts slowly, reads the stop switch and returns to the middle when it stops receiving data. These protections are only sufficient for a small model.
+
+- **Startup.** Servos jump to the middle at full speed when the board starts. This happens when you turn on the power and, on an Uno, when the bridge opens the serial port. If the stop switch is open, they jump when it closes. Keep clear until the motion base is level.
+- **Machines that carry people.** These need an emergency stop that cuts motor power without relying on this software, and mechanical end stops. Have a qualified person check the motion base. MotionStage should only send target positions, and the motion base's own controller has to enforce the safety limits.
+
+## Running the bridge on a Raspberry Pi
 
 Use a 64-bit Raspberry Pi OS with Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/paxsonsa/MotionStage && cd MotionStage
 python3 -m venv ~/stage && ~/stage/bin/pip install "aioquic>=1.9.1"
-~/stage/bin/python examples/hardware/bridge.py "motionstage://..." --follow Car --port /dev/ttyACM0
+~/stage/bin/python examples/hardware/bridge.py \
+    "motionstage://..." --follow Car --port /dev/ttyACM0
 ```
 
-You get the link from Copy link in Blender's MotionStage tab, or on the hub page when you click the stage name. You need it once. After that the hub knows the Pi and you can use the old link again, as long as the computer keeps its address.
+To get the link in Blender, click **Copy link** in the MotionStage tab. If a device is already connected, open **Add a device** in the tab first. On the hub page, click the stage name and then the copy icon next to the code. The bridge pairs once and can use the same link afterwards, as long as the computer's address doesn't change.
 
-The board is `/dev/ttyACM0` or `/dev/ttyUSB0` on a Pi and `/dev/cu.usbmodem` with a number on a Mac. The bridge does not run on Windows.
+The board's port is `/dev/ttyACM0` or `/dev/ttyUSB0` on a Raspberry Pi, and `/dev/cu.usbmodem` followed by a number on a Mac. The bridge does not run on Windows.
 
-If the network or the hub goes away, the machine can stay where it is for up to 6 seconds. Then it goes back to the middle, slowly, and the bridge keeps trying to get back in. If somebody pulls the USB cable, it goes back to the middle too, as long as the board still has power. An Uno that only gets power over USB just stops, and the servos go limp or hold.
+To run two motion bases from one Pi, start a second bridge with its own `--port` and with `--memory ~/second.json`, the file that stores its pairing. Copy the link again for the second bridge, because the pairing code changes when the stage restarts.
 
-Two machines on one Pi work, but the second bridge needs its own pairing. Give it `--memory ~/second.json` and a fresh link.
+## Choosing what to follow
 
-## Follow something in Blender
+In Blender, select the object and tick the checkbox with its name in the MotionStage tab, for example **Put Car on stage**. Pass the same name to `--follow`. The motion base follows it when the scene plays, when you move it by hand, and when a device moves it.
 
-Select the car, tick "Put on stage" in the MotionStage tab, and use its name for `--follow`. The machine follows when you play the scene, when you drag the car, and when somebody flies it with a phone. When the scene jumps, as it does at the end of a loop, only the lean follows and the heave starts again from the middle.
+| Option | Purpose |
+|---|---|
+| `--front`, `--up` | Which axes of the object point forward and up. The default is `-y` and `z`, which is common in Blender. Use lower case letters, and write negative axes with an equals sign, like `--front=-z` |
+| `--pitch 15 --roll 15 --heave 0.1` | How far the object moves before the motion base reaches the end of its travel, in degrees and metres. Smaller numbers give stronger motion |
+| `--lead 0.15` | Sends positions this many seconds earlier while a take plays back, for machines that react slowly. The default is 0 |
 
-The bridge has to know which way the car points. In Blender most people build it facing -Y with Z up, and that is the default. For another one, use `--front` and `--up`. Write `--front=-z` with the equals sign.
+Heave follows bumps but not long climbs, so the motion base returns to the middle on a hill. If an axis moves the wrong way, make its value in `TRAVEL` negative in the sketch.
 
-- `--pitch 15 --roll 15 --heave 0.1` say how far the scene moves before the machine is at the end of its travel, in degrees and metres. Smaller numbers make it livelier.
-- Heave only follows bumps. On a long hill it settles back to the middle, or the machine would sit at the top all the way up.
-- If the machine goes the wrong way, make that axis negative in `TRAVEL` in the sketch.
+## Controlling values with a knob
 
-To put a value on a knob, right-click it in Blender and choose "Put on MotionStage". Then add `--knob 0=Car/Steering`, with the name of the object and the name of the value. Nothing jumps when you start, because a knob does nothing until you turn it.
+In Blender, right-click a value and choose **Put on MotionStage**. Then pass the object and the value to the bridge, for example `--knob 0=Car/Steering`. Knob 0 is the one on pin A0 and knob 1 is the one on A1. Repeat the option for the second knob.
 
-A knob cannot change an object that another device has, even while that device is on Hold. So you cannot pull focus with it on a camera that a phone operates.
+A knob has no effect until you turn it, so values don't jump when the bridge starts. It can't change an object that another device is operating, for example the focus of a camera that is controlled from a phone.
 
-## The same move for every take
+## Timing
 
-Live, the machine runs 80 ms behind the scene. That gives late packets time to arrive. A longer gap on the Wi-Fi still shows. If you see that, raise `DELAY` in `bridge.py`.
+During live motion the motion base runs 80 ms behind the scene, which hides packets that arrive late. If the motion still stutters on your network, increase `DELAY` in `bridge.py`.
 
-When you play back a take in which somebody flew the object with a device, the bridge loads the whole move and then follows the clock of the stage. The first time you play a take, it follows live until the move is there. After that you get the same move every time, and late packets do not matter. If your machine is slow to react, `--lead 0.15` sends everything that many seconds earlier.
+When you play back a take, the bridge loads the complete motion and follows the stage's clock, so the motion base makes the same move every time. The first playback follows the live samples until the motion has loaded. Objects that only have their own animation are always followed live, because their motion isn't stored in the take.
 
-If an object only has its own animation, its motion is not in the take and the bridge follows it live.
+## When a connection fails
 
-## A bigger machine
+| Failure | What happens |
+|---|---|
+| Network or hub | The motion base holds its position for up to 6 seconds, then returns slowly to the middle. The bridge reconnects by itself |
+| Bridge stops, or USB cable unplugged with the board still powered | The motion base returns slowly to the middle |
+| USB cable, with the board powered over USB | The board turns off and the servos lose their signal. Depending on the servo they hold or go limp, so the motion base can drop |
+| Stop switch opens | The motion base stays where it is. When the switch closes again, the motion base moves slowly to the object's current position without any further action |
 
-`send` in `bridge.py` is the only place that knows what the machine understands. It gets three numbers from -1 to 1. Change it to talk to another controller. `Axes` turns the motion of an object into those numbers, so change that one if you have more axes.
+## Adapting it to other machines
 
-Hardware can also fly things, like a camera head with encoders. Call `rig.grab` and `rig.engage`, then `pose` about 60 times a second. `_orbit` in `python/motionstage/device.py` is a short example.
+`send` in `bridge.py` is the only function that depends on the motion base. It receives three numbers from -1 to 1. Change it to support another controller. To add axes, change `Axes`, which converts the object's motion into those numbers.
 
-## Before anybody sits on it
+Hardware can also move things in the scene, for example a camera head with encoders. Call `rig.grab` and `rig.engage`, then `pose` about 60 times a second. `_orbit` in `python/motionstage/device.py` shows how.
 
-The sketch has a speed limit, a slow start, a stop switch, and it goes back to the middle a quarter of a second after the bridge or the USB cable goes quiet. That is enough for a model on your desk. It is not enough for a person.
+## Status
 
-A machine that carries somebody needs a stop button that cuts the power to the motors by itself, without this code, and end stops that hold when everything else fails. Have somebody who builds these for a living check it. Treat MotionStage as the thing that suggests where to go, and let the machine's own controller decide what is safe.
-
-A servo jumps to the middle at full speed when the board starts. That is when you turn the power on, and on an Uno also when the bridge opens the port, because that restarts the board. The bridge keeps the port open while the hub is away, so it only happens once. If the stop switch is open, the jump waits until somebody closes it. Keep your hands away until the machine is level.
+The example is experimental. The automated tests run the sketch on a computer with a simulated serial port. It has not been tested on physical hardware.

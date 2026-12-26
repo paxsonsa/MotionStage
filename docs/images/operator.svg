@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 356" width="840" height="356" role="img" aria-label="A subject is free, on hold or moving. rig.grab takes it on hold, rig.engage starts and stops the movement, and rig.release frees it. Another device gets it with rig.ask when the operator accepts.">
+<style>text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1b1d2a}.t{font-weight:600;font-size:15px}.s{fill:#565b6e}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#f4f5fa}.box{fill:#ffffff;stroke:#c0c5d6}.hub{fill:#2f3aa0}.zone{fill:#e9ebf4}.ghost{fill:#ffffff;stroke:#6a7086;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#c0c5d6}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#1b1d2a;stroke-width:1.5}.halo{paint-order:stroke;stroke:#f4f5fa;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#e9ebf4;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#3546c8;stroke-width:2}.fmotion{fill:#3546c8}.video{fill:none;stroke:#b9560a;stroke-width:2}.fvideo{fill:#b9560a}.control{fill:none;stroke:#6a7086;stroke-width:2}.fcontrol{fill:#6a7086}.red{fill:none;stroke:#c8281f;stroke-width:2}.fred{fill:#c8281f}.ink{fill:none;stroke:#1b1d2a;stroke-width:2}.fink{fill:#1b1d2a}.bgt{font-weight:600;font-size:12px;fill:#f4f5fa}@media(prefers-color-scheme:dark){text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eceef6}.t{font-weight:600;font-size:15px}.s{fill:#a7adc0}.k{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.on{fill:#fff}.ons{fill:#d5d9ff}.bg{fill:#161823}.box{fill:#212432;stroke:#444a60}.hub{fill:#3d49bd}.zone{fill:#1d2030}.ghost{fill:#212432;stroke:#a0a3ae;stroke-width:1.5;stroke-dasharray:3 3}.edge{fill:none;stroke:#444a60}.dash{stroke-dasharray:5 5}.thin{fill:none;stroke:#eceef6;stroke-width:1.5}.halo{paint-order:stroke;stroke:#161823;stroke-width:6px;stroke-linejoin:round}.haloz{paint-order:stroke;stroke:#1d2030;stroke-width:6px;stroke-linejoin:round}.motion{fill:none;stroke:#7f8eff;stroke-width:2}.fmotion{fill:#7f8eff}.video{fill:none;stroke:#ffb04a;stroke-width:2}.fvideo{fill:#ffb04a}.control{fill:none;stroke:#a0a3ae;stroke-width:2}.fcontrol{fill:#a0a3ae}.red{fill:none;stroke:#ff7468;stroke-width:2}.fred{fill:#ff7468}.ink{fill:none;stroke:#eceef6;stroke-width:2}.fink{fill:#eceef6}.bgt{font-weight:600;font-size:12px;fill:#161823}}</style><defs><marker id="operator-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fcontrol" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="840" height="356" rx="6"/>
+<rect class="box" x="20" y="64" width="150" height="96" rx="3"/>
+<text class="t" x="95.0" y="108.0" text-anchor="middle">Free</text>
+<text class="s" x="95.0" y="128.0" text-anchor="middle">no operator</text>
+<rect class="zone" x="400" y="20" width="420" height="164" rx="3"/>
+<text class="s" x="416" y="44">One device is the operator</text>
+<rect class="box" x="416" y="64" width="150" height="96" rx="3"/>
+<text class="t" x="491.0" y="108.0" text-anchor="middle">On hold</text>
+<text class="s" x="491.0" y="128.0" text-anchor="middle">The subject stays</text>
+<rect class="box" x="654" y="64" width="150" height="96" rx="3"/>
+<text class="t" x="729.0" y="108.0" text-anchor="middle">Moving</text>
+<text class="s" x="729.0" y="128.0" text-anchor="middle">It follows the device</text>
+<path class="control" d="M170 96H412" marker-end="url(#operator-control)"/>
+<text class="k" x="285" y="88" text-anchor="middle">rig.grab</text>
+<path class="control" d="M400 130H174" marker-end="url(#operator-control)"/>
+<text class="k" x="285" y="150" text-anchor="middle">rig.release</text>
+<text class="s" x="285" y="168" text-anchor="middle">or offline for 10 seconds</text>
+<path class="control" d="M566 96H650" marker-end="url(#operator-control)"/>
+<text class="k" x="610" y="88" text-anchor="middle">engage on</text>
+<path class="control" d="M654 130H570" marker-end="url(#operator-control)"/>
+<text class="k" x="610" y="150" text-anchor="middle">engage off</text>
+<text class="t" x="20" y="222">When another device wants control</text>
+<rect class="box" x="20" y="240" width="230" height="92" rx="3"/>
+<text class="t" x="135.0" y="282.0" text-anchor="middle">rig.ask</text>
+<text class="s" x="135.0" y="302.0" text-anchor="middle">The other device asks</text>
+<rect class="box" x="305" y="240" width="230" height="92" rx="3"/>
+<text class="t" x="420.0" y="282.0" text-anchor="middle">rig.answer</text>
+<text class="s" x="420.0" y="302.0" text-anchor="middle">The operator accepts</text>
+<rect class="box" x="590" y="240" width="230" height="92" rx="3"/>
+<text class="t" x="705.0" y="273.0" text-anchor="middle">New operator</text>
+<text class="s" x="705.0" y="293.0" text-anchor="middle">The other device has</text>
+<text class="s" x="705.0" y="311.0" text-anchor="middle">the subject, on hold</text>
+<path class="control" d="M250 286H301" marker-end="url(#operator-control)"/>
+<path class="control" d="M535 286H586" marker-end="url(#operator-control)"/>
+</svg>
