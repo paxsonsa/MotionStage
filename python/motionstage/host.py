@@ -7,6 +7,7 @@ import pathlib
 import queue
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import uuid
@@ -38,7 +39,7 @@ class HubProcess:
         if open_to_all:
             cmd.append("--open")
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        self._log = open(log, "w") if log else subprocess.DEVNULL
+        self._log = open(log, "w") if log else tempfile.TemporaryFile("w+")
         self.process = subprocess.Popen(cmd + list(extra), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         stderr=self._log, creationflags=flags)
         line = queue.Queue()
@@ -46,22 +47,29 @@ class HubProcess:
         try:
             self.info = json.loads(line.get(timeout=8))
         except (queue.Empty, ValueError):
-            self.stop()
-            raise RuntimeError("The MotionStage hub did not start" + (", see %s" % log if log else "")) from None
+            self._end()
+            why = ", see %s" % log
+            if not log:
+                self._log.seek(0)
+                why = ". " + " ".join(self._log.read().split()).replace("Error: ", "", 1)
+            self._log.close()
+            raise RuntimeError("The MotionStage hub did not start" + why) from None
 
     @property
     def running(self):
         return self.process.poll() is None
 
     def stop(self):
+        self._end()
+        self._log.close()
+
+    def _end(self):
         try:
             self.process.stdin.close()
             self.process.wait(timeout=3)
         except (OSError, subprocess.TimeoutExpired):
             self.process.kill()
             self.process.wait()
-        if self._log is not subprocess.DEVNULL:
-            self._log.close()
 
 
 class Host(TcpLink):

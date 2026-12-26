@@ -558,7 +558,7 @@ struct Hub::Impl {
         if (to >= 0) ::close(to);
         if (process > 0) {
             for (int i = 0; i < 300 && running(); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(10));
-            if (running()) kill(process, SIGKILL);
+            kill(process, SIGKILL);  // also when it is frozen, which running() takes for gone. Nobody else has its id before waitpid
             while (waitpid(process, nullptr, 0) < 0 && errno == EINTR) {}
         }
         if (from >= 0) ::close(from);
@@ -587,7 +587,7 @@ Error Hub::start(const HubOptions& options) {
     while (!e && line.find('\n') == string::npos)
         if (!impl_->read(line) || Clock::now() > end) break;
     if (!e && !(Json::parse(line, impl_->info) && impl_->info["ready"].boolean()))
-        e = {"start", "The MotionStage hub did not start" + (options.log.empty() ? string() : ", see " + options.log)};
+        e = {"start", "The MotionStage hub did not start" + (options.log.empty() ? ". Name a file in `log` to see why" : ", see " + options.log)};
     if (e) stop();
     return e;
 }

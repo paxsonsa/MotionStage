@@ -172,6 +172,8 @@ impl Net {
         if timeout(GOODBYE, writer).await.is_err() {
             abort.abort();
         }
+        // Closing a socket with something unread in it resets it, and the host would never see why it was refused.
+        let _ = timeout(GOODBYE, tokio::io::copy(&mut r, &mut tokio::io::sink())).await;
     }
 
     async fn serve_device(self: Arc<Self>, c: Connection) {

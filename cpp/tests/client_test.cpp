@@ -8,6 +8,10 @@
 #include <string>
 #include <thread>
 
+#ifndef _WIN32
+#include <unistd.h>
+#endif
+
 #include "motionstage.hpp"
 
 using namespace motionstage;
@@ -146,11 +150,36 @@ static void session(const char* binary) {
     EXPECT(!host.closed().empty() && !hub.running() && host.request("hub.pairing").error.code == "closed");
 }
 
+#ifndef _WIN32
+// A debugger does this too, and a DCC that waits for such a hub can never quit.
+static void frozen(const std::string& binary) {
+    HubOptions options;
+    options.binary = binary;
+    options.data_dir = (std::filesystem::temp_directory_path() / "motionstage-client-test-frozen").string();
+    options.port = 0;
+    options.extra = {"--no-discovery"};
+    Hub hub;
+    EXPECT(!hub.start(options));
+    EXPECT(std::system(("pkill -STOP -P " + std::to_string(getpid()) + " motionstage").c_str()) == 0);
+    std::thread([] {
+        std::this_thread::sleep_for(std::chrono::seconds(10));
+        std::printf("A frozen hub cannot be stopped\n");
+        std::fflush(stdout);
+        std::_Exit(1);
+    }).detach();
+    hub.stop();
+    EXPECT(std::system(("pgrep -P " + std::to_string(getpid()) + " motionstage").c_str()) != 0);
+}
+#endif
+
 int main() {
     json();
     space();
     const char* hub = std::getenv("MOTIONSTAGE_HUB");
     if (hub) session(hub);
+#ifndef _WIN32
+    if (hub) frozen(hub);
+#endif
     std::printf(failures ? "%d failed\n" : hub ? "all good\n" : "all good, without a hub\n", failures);
     return failures > 0;
 }

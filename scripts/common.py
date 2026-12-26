@@ -68,4 +68,10 @@ def copy_licenses(folder):
     parts += ["%s\n%s\n\n%s\n" % ("=" * 80, "\n".join(who), text) for text, who in texts.items()]
     (folder / "THIRD_PARTY.txt").write_text("\n".join(parts), encoding="utf-8")
     sysroot = subprocess.run(["rustc", "--print", "sysroot"], capture_output=True, text=True, check=True).stdout.strip()
-    shutil.copy2(pathlib.Path(sysroot) / "share/doc/rust/COPYRIGHT-library.html", folder / "THIRD_PARTY_RUST.html")
+    rustup, homebrew = (pathlib.Path(sysroot) / "share/doc" / d / "COPYRIGHT-library.html" for d in ("rust", "rustc"))
+    if not (rustup.exists() or homebrew.exists()):
+        sys.exit("This Rust came without its licenses. Use the one from https://rustup.rs")
+    if not rustup.exists():
+        print("The license page of this Rust leaves out the libraries inside it. That is fine for your own use. "
+              "To pass the package on, build it with the Rust from https://rustup.rs", file=sys.stderr)
+    shutil.copy2(rustup if rustup.exists() else homebrew, folder / "THIRD_PARTY_RUST.html")

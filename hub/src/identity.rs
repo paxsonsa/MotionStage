@@ -5,6 +5,7 @@ use ring::digest::{digest, SHA256};
 use ring::rand::{SecureRandom, SystemRandom};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use std::io::Write;
 use std::net::UdpSocket;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU16, Ordering};
@@ -46,6 +47,41 @@ struct Paired {
     hash: String,
 }
 
+/// The devices that need no code. Hubs that run at the same time share the file.
+struct Devices {
+    path: PathBuf,
+    /// The file as this hub last read or wrote it.
+    file: Vec<u8>,
+    all: Vec<Paired>,
+}
+
+impl Devices {
+    fn load(path: PathBuf) -> Self {
+        let mut d = Self { path, file: vec![], all: vec![] };
+        d.look();
+        d
+    }
+
+    /// What another hub has changed since.
+    fn look(&mut self) -> &mut Vec<Paired> {
+        if let Some(b) = std::fs::read(&self.path).ok().filter(|b| *b != self.file) {
+            if let Ok(all) = serde_json::from_slice(&b) {
+                (self.file, self.all) = (b, all);
+            }
+        }
+        &mut self.all
+    }
+
+    fn change(&mut self, f: impl FnOnce(&mut Vec<Paired>)) {
+        f(self.look());
+        let b = serde_json::to_vec(&self.all).unwrap();
+        match write_private(&self.path, &b) {
+            Ok(()) => self.file = b,
+            Err(e) => eprintln!("motionstage: pairing will not be remembered: {e:#}"),
+        }
+    }
+}
+
 /// What somebody chose on the hub page.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -70,18 +106,21 @@ pub struct Identity {
     pub page_port: AtomicU16,
     dir: PathBuf,
     code: Mutex<(String, u32)>,
-    paired: Mutex<Vec<Paired>>,
+    devices: Mutex<Devices>,
     settings: Mutex<Settings>,
 }
 
+/// Nobody else on this computer can read the file, and another hub never finds half of it.
 fn write_private(path: &Path, b: &[u8]) -> Result<()> {
-    std::fs::write(path, b).with_context(|| format!("cannot write {}", path.display()))?;
+    let draft = path.with_extension(random_id());
+    let mut new = std::fs::OpenOptions::new();
+    new.write(true).create_new(true);
     #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))?;
-    }
-    Ok(())
+    std::os::unix::fs::OpenOptionsExt::mode(&mut new, 0o600);
+    new.open(&draft).and_then(|mut f| f.write_all(b)).and_then(|()| std::fs::rename(&draft, path)).map_err(|e| {
+        let _ = std::fs::remove_file(&draft);
+        e
+    }).with_context(|| format!("cannot write {}", path.display()))
 }
 
 impl Identity {
@@ -100,7 +139,7 @@ impl Identity {
                 (id, cert, key)
             }
         };
-        let paired = read("paired.json").and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+        let devices = Mutex::new(Devices::load(dir.join("paired.json")));
         let mut settings: Settings = read("settings.json").and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
         settings.open |= open;
         let page_key = match read("page.key").and_then(|b| String::from_utf8(b).ok()).filter(|k| k.len() == 32) {
@@ -113,7 +152,7 @@ impl Identity {
         };
         Ok(Self {
             id, fingerprint: sha(&cert), cert, key, host_key: hex(&random::<16>()), page_key, port: AtomicU16::new(0),
-            page_port: AtomicU16::new(0), dir, code: Mutex::new((new_code(), 0)), paired: Mutex::new(paired), settings: Mutex::new(settings),
+            page_port: AtomicU16::new(0), dir, code: Mutex::new((new_code(), 0)), devices, settings: Mutex::new(settings),
         })
     }
 
@@ -152,7 +191,7 @@ impl Identity {
         }
         if let Some(t) = hello["token"].as_str() {
             let h = sha(t.as_bytes());
-            if self.paired.lock().unwrap().iter().any(|p| p.id == client && same(&p.hash, &h)) {
+            if self.devices.lock().unwrap().look().iter().any(|p| p.id == client && same(&p.hash, &h)) {
                 return Ok(None);
             }
         }
@@ -175,34 +214,25 @@ impl Identity {
     /// Remembers a device. It gets the token.
     pub fn pair(&self, client: &str, name: &str) -> String {
         let token = B64.encode(random::<32>());
-        let mut all = self.paired.lock().unwrap();
-        all.retain(|p| p.id != client);
-        all.push(Paired { id: client.into(), name: name.chars().take(80).collect(), hash: sha(token.as_bytes()) });
-        self.store(&all);
+        let new = Paired { id: client.into(), name: name.chars().take(80).collect(), hash: sha(token.as_bytes()) };
+        self.devices.lock().unwrap().change(|all| {
+            all.retain(|p| p.id != client);
+            all.push(new);
+        });
         token
     }
 
     /// (id, name) of every device that needs no code.
     pub fn paired(&self) -> Vec<(String, String)> {
-        self.paired.lock().unwrap().iter().map(|p| (p.id.clone(), p.name.clone())).collect()
+        self.devices.lock().unwrap().look().iter().map(|p| (p.id.clone(), p.name.clone())).collect()
     }
 
     pub fn forget(&self, client: &str) {
-        let mut all = self.paired.lock().unwrap();
-        all.retain(|p| p.id != client);
-        self.store(&all);
-    }
-
-    fn store(&self, all: &[Paired]) {
-        if let Err(e) = write_private(&self.dir.join("paired.json"), &serde_json::to_vec(all).unwrap()) {
-            eprintln!("motionstage: pairing will not be remembered: {e:#}");
-        }
+        self.devices.lock().unwrap().change(|all| all.retain(|p| p.id != client));
     }
 
     pub fn forget_all(&self) {
-        let mut all = self.paired.lock().unwrap();
-        all.clear();
-        self.store(&all);
+        self.devices.lock().unwrap().change(Vec::clear);
         *self.code.lock().unwrap() = (new_code(), 0);
     }
 
@@ -218,7 +248,7 @@ impl Identity {
             })
             .unwrap_or_default();
         json!({"code": code, "address": ip, "port": port, "url": url, "qr": qr, "open": self.settings().open,
-               "paired": self.paired.lock().unwrap().iter().map(|p| p.name.clone()).collect::<Vec<_>>()})
+               "paired": self.devices.lock().unwrap().look().iter().map(|p| p.name.clone()).collect::<Vec<_>>()})
     }
 }
 
@@ -257,6 +287,43 @@ mod tests {
         assert!(b.admit(&json!({"token": tablet}), "tablet", false).is_err());
         b.change(|s| s.open = true);
         assert!(Identity::load(dir.clone(), false).unwrap().admit(&json!({}), "anyone", false).is_ok());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    /// Somebody has two scenes open, each with a hub, and both use this folder.
+    #[test]
+    fn two_hubs_share_one_list_of_devices() {
+        let dir = std::env::temp_dir().join(format!("msid-{}", random_id()));
+        let (a, b) = (Identity::load(dir.clone(), false).unwrap(), Identity::load(dir.clone(), false).unwrap());
+        let knows = |hub: &Identity, token: &str, id: &str| hub.admit(&json!({"token": token}), id, false).is_ok();
+        let (ana, ben) = (a.pair("ana", "Ana"), b.pair("ben", "Ben"));
+        for hub in [&a, &b, &Identity::load(dir.clone(), false).unwrap()] {
+            assert!(knows(hub, &ana, "ana") && knows(hub, &ben, "ben"));
+            assert_eq!(hub.paired().len(), 2);
+        }
+        a.forget("ben");
+        assert!(!knows(&b, &ben, "ben") && knows(&b, &ana, "ana"));
+
+        // Nobody else has written, so what this hub knows counts, also when it could not save it.
+        std::fs::remove_file(dir.join("paired.json")).unwrap();
+        std::fs::create_dir(dir.join("paired.json")).unwrap();
+        let eva = a.pair("eva", "Eva");
+        assert!(knows(&a, &eva, "eva") && knows(&a, &ana, "ana"));
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn nobody_else_on_this_computer_can_read_the_keys() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("msid-{}", random_id()));
+        let a = Identity::load(dir.clone(), false).unwrap();
+        a.pair("ana", "Ana");
+        let names: Vec<_> = std::fs::read_dir(&dir).unwrap().map(|f| f.unwrap()).collect();
+        assert_eq!(names.len(), 5, "{names:?}"); // id, two keys, a certificate and the devices, and no half written file
+        for f in names {
+            assert_eq!(f.metadata().unwrap().permissions().mode() & 0o777, 0o600, "{f:?}");
+        }
         std::fs::remove_dir_all(dir).unwrap();
     }
 

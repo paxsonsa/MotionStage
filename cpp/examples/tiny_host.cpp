@@ -56,7 +56,7 @@ int main() {
     HubOptions options;
     options.binary = binary;
     options.name = "Tiny C++ host";
-    options.data_dir = data ? data : "tiny_host_data";
+    options.data_dir = data ? data : "build/tiny_host_data";
     Error e = hub.start(options);
     if (!e) e = host.connect("Tiny C++ host", hub.info());
     if (!e) e = host.publish("Checkers", Json::object({{"cam", camera("Camera", double(W) / H)}}),

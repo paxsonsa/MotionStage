@@ -51,12 +51,17 @@ def _orbit(url):
     d.request("rig.engage", {"on": True})
     print("Operating %s. Press Ctrl-C to stop." % d.stage["subjects"][cams[0]]["name"])
     t0 = time.monotonic()
-    while not d.closed:
-        t = time.monotonic() - t0
-        yaw = 0.25 * math.sin(t * 0.7)
-        d.pose((0.4 * math.sin(t), 0.1 * math.sin(2.1 * t), 0.3 * math.cos(t) - 0.3), (0, math.sin(yaw / 2), 0, math.cos(yaw / 2)))
-        d.poll()
-        time.sleep(1 / 60)
+    try:
+        while not d.closed:
+            t = time.monotonic() - t0
+            yaw = 0.25 * math.sin(t * 0.7)
+            d.pose((0.4 * math.sin(t), 0.1 * math.sin(2.1 * t), 0.3 * math.cos(t) - 0.3), (0, math.sin(yaw / 2), 0, math.cos(yaw / 2)))
+            d.poll()
+            time.sleep(1 / 60)
+    except KeyboardInterrupt:
+        d.request("rig.release")  # or nobody else could fly it for the next ten seconds
+        d.close()
+        return
     sys.exit(d.closed)
 
 
