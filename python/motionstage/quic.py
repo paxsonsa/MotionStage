@@ -19,7 +19,7 @@ try:
     from aioquic.quic.configuration import QuicConfiguration
     from cryptography.hazmat.primitives.serialization import Encoding
 except ImportError as e:
-    raise ImportError("A Python device needs QUIC: pip install aioquic") from e
+    raise ImportError('A Python device needs QUIC and Python 3.10 or newer: pip install "aioquic>=1.9.1"') from e
 
 from .link import _HEAD, _PIXELS, JSON, POSE, VIDEO, Link, LinkClosed, Video, frame
 

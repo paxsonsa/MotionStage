@@ -18,4 +18,4 @@ pip install "motionstage[device]"
 python -m motionstage.check "motionstage://192.168.1.5:7788?fp=...&code=123456"
 ```
 
-A host needs only Python 3.9 and its standard library. `[device]` adds `aioquic`, which pretend phones need.
+A host needs only Python 3.9 and its standard library. `[device]` adds `aioquic`, which pretend phones need, and that takes Python 3.10.

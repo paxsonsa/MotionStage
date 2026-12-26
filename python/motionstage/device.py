@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """A device in Python: for tests, tools and tripod heads with a serial port.
 
-Needs one package from PyPI, because Python has no QUIC of its own:
+Needs Python 3.10 and one package from PyPI, because Python has no QUIC of its own:
 
-    pip install aioquic
+    pip install "aioquic>=1.9.1"
     python -m motionstage.device "motionstage://192.168.1.5:7788?fp=...&code=123456"
 """
 import math

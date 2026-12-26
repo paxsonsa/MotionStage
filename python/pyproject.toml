@@ -12,7 +12,8 @@ authors = [{name = "Andrew Paxson"}]
 Source = "https://github.com/paxsonsa/MotionStage"
 
 [project.optional-dependencies]
-device = ["aioquic>=1.2"]
+# Older aioquic can be crashed by a bad packet before it knows who sent it. The fixed ones need Python 3.10.
+device = ["aioquic>=1.9.1; python_version >= '3.10'"]
 
 [build-system]
 requires = ["setuptools>=77"]
