@@ -1,16 +1,87 @@
 # MotionStage
 
-Film your 3D scene with a phone or an iPad. You see the shot live on the device, walk around to move the camera, touch things to focus on them, and every take you record turns into keyframes.
+MotionStage is an open protocol for virtual production, and the hub that speaks it. It puts phones, iPads, motion bases and homemade controllers into one live 3D scene, whatever software that scene is in.
 
-Blender works today, with the [Blender add-on](https://github.com/paxsonsa/motionstage-blender). The app and the hub know nothing about Blender, so other software can join by writing a small host in Python or C++. `docs/dcc-guide.md` shows how.
+![The hub page in a browser. A phone films a red car on a coast road, and two more cameras wait below](docs/images/hub-live.jpg)
 
-This repository has the hub, the protocol and the clients that other software needs. The iPhone and iPad app is a separate product and its code is not public. It is not in the App Store yet.
+A phone flies the camera and shows you the shot. Every take becomes keyframes. A knob can turn the sun, and a motion base can lean with the car you are filming. Blender works today, with the [Blender add-on](https://github.com/paxsonsa/motionstage-blender). The protocol knows nothing about Blender, so anything else can join.
 
-## Try it
+## The protocol
 
-To film in Blender, install the [Blender add-on](https://github.com/paxsonsa/motionstage-blender). Its README has the steps. Then click Start stage in Blender and scan the code with the app. You only pair once per device. You can also pick the stage in the app and wait for somebody to say yes on the hub page.
+It is called MSP/3, and all of it is in [PROTOCOL.md](PROTOCOL.md).
 
-Without the app you can still see it work. `examples/tiny_host.py` is a small host. It prints a link and the address of its hub page. Open the page to watch, and give the link to a pretend phone in a second terminal. It flies the camera in a circle. This needs Rust and [uv](https://docs.astral.sh/uv/).
+```mermaid
+flowchart LR
+    phone["iPhone, iPad"] <-->|"QUIC, one UDP port"| hub
+    pi["Raspberry Pi with an Arduino"] <-->|QUIC| hub
+    hub(["hub"]) <-->|"TCP, same computer"| host["Blender, or your software"]
+    hub <-->|WebSocket| page["hub page in a browser"]
+```
+
+- A **device** moves things, turns values, watches cameras, or follows an object to move something real.
+- The **host** is your 3D software. It says what is in the scene, puts things where the hub tells it to and sends pictures. That takes one TCP connection and JSON, so you can write one without any library.
+- The **hub** sits in between and does the work both sides would otherwise repeat. It does pairing, smoothing, axis locks, recording, video encoding and movies of every take.
+
+Everybody has a copy of the same document, called the stage. It says what is in the scene, who moves what, where the timeline is and which takes exist. You change it with a call, and everybody gets the change.
+
+```json
+{"t":"call","id":7,"m":"channel.set","p":{"subject":"lamp","channel":"power","value":75}}
+{"t":"patch","rev":42,"ops":[[["subjects","lamp","channels","power","value"],75]]}
+{"t":"ret","id":7,"ok":true,"r":{}}
+```
+
+Motion skips the JSON. A pose is 44 bytes in a datagram of its own. Every picture has its own stream, so if a piece of one gets lost, only that camera waits for it. Space is in metres with Y up for everybody, and only the host converts it.
+
+The protocol only grows. We add things and never change or remove them, so an app from two years from now still works with today's hub.
+
+## Put your software on stage
+
+The Python package is not on PyPI yet. Until it is, run `scripts/build_sdk.py` and `pip install` the wheel from `dist/`. Devices also need `pip install aioquic`.
+
+```python
+import time
+from motionstage import Host, HubProcess
+
+hub = HubProcess(name="My scene", data_dir="/somewhere/that/stays")
+host = Host("My software", hub.info)
+host.publish("Living room", {"lamp": {"name": "Lamp", "kind": "light", "channels": {
+    "power": {"label": "Brightness", "value": 40, "min": 0, "max": 100, "unit": "W"}}}})
+print(host.request("hub.pairing")["url"])
+
+while not host.closed:
+    host.poll()
+    for p in host.take_poses():
+        print("Somebody moved the lamp to", p.position)
+    time.sleep(0.004)
+```
+
+That is a working host. Devices can see the lamp, move it and dim it. [The guide](docs/dcc-guide.md) adds cameras, pictures and keyframes, and it has the same thing in C++ for Unreal and Houdini. `python -m motionstage.check` then tries your host with a pretend phone and tells you what to fix.
+
+Your integration lives in your own repository, under any license you like.
+
+## Put your hardware on stage
+
+```python
+from motionstage.device import Device
+
+stage = Device("motionstage://192.168.1.5:7788?fp=...&code=123456", "Brightness knob")
+stage.request("channel.set", {"subject": "lamp", "channel": "power", "value": 75})
+```
+
+A Raspberry Pi can do this by itself. An Arduino needs a Pi or a computer to speak for it over USB. [examples/hardware](examples/hardware) has a small motion base with three servos and two knobs. The servos follow a car in the scene, and you can put its steering on a knob. You can try it without owning any of that, because it draws the motion in your terminal when no board is plugged in.
+
+## Examples
+
+| Run this | What it shows |
+|---|---|
+| [`examples/bare_host.py`](examples/bare_host.py) | The messages themselves. A host with a socket, JSON and no MotionStage code |
+| [`examples/tiny_host.py`](examples/tiny_host.py) | A host with a camera and live pictures, in plain Python. [The same in C++](cpp/examples/tiny_host.cpp) |
+| [`examples/hardware/bridge.py`](examples/hardware/bridge.py) | Motion going out to an Arduino, and knobs coming in |
+| [`examples/hardware/road.py`](examples/hardware/road.py) | A car on a bumpy road, for the bridge to follow |
+| `python -m motionstage.device` | A pretend phone that flies a camera in a circle |
+| [motionstage-blender](https://github.com/paxsonsa/motionstage-blender) | A complete integration |
+
+To see it move, you need Rust and [uv](https://docs.astral.sh/uv/). Start a host. It prints a pairing link and the address of its hub page. Open the page, then give the link to the pretend phone in a second terminal.
 
 ```bash
 (cd hub && cargo build --release)
@@ -18,59 +89,28 @@ python3 examples/tiny_host.py
 cd python && uv run --extra device python -m motionstage.device "motionstage://..."
 ```
 
-## Using the app
+## Filming with it
 
-The camera follows you as soon as you are on stage. The screen only shows what you can use at that moment, so most buttons go away while you record or watch a take.
+[Filming with MotionStage](docs/filming.md) explains the app and the hub page. For Blender, start with the [add-on](https://github.com/paxsonsa/motionstage-blender).
 
-- **Wheels** sit on the left edge, up to two of them. Drag one to turn it, and slide your thumb toward the middle for finer control. Tap a number to go there. Tap the wheel's name to pick what it drives: focus, lens, iris, scale, smoothing, or anything you exposed in the scene, like a gate or the sun.
-- Tap Focus, Lens or Iris at the top to put a wheel away or bring it back.
-- **Marks.** Press Mark next to the value and the wheel gets a flag. Tap the flag later and the wheel travels there. You set how long that takes in the wheel's menu.
-- **Focus.** Tap the picture to focus on that spot. Double tap to keep focus on whatever is there while it moves. Auto finds people by itself. Off makes everything sharp.
-- **Hold** freezes the camera so you can walk back. Tap it again to pick the camera up. You can also keep your thumb on it, move, and let go.
-- **Record** is the red button. When you stop, the take goes onto Blender's timeline as a new action and the app offers to play or circle it. Earlier takes stay in the file. A take that lost its connection or tracking gets a yellow note with the frame.
-- **Monitor** has peaking, false color, zebra, guides, frame lines and the quality of the live picture.
-- **Motion** has scale, smoothing, axis locks, thumbsticks and what this device moves. At a scale of 10, one step in your room is ten on stage.
-- Tap the timecode for the slate, the frame rate, and to play the scene.
-- **Takes** plays any take back through the scene. Press and hold one to rename it, remove it or key it onto the timeline.
+![Blender with the MotionStage tab open. It lists two devices, a motion base, three cameras and the car](docs/images/blender.jpg)
 
-On a phone, tap the camera letter to change camera or save a position. An iPad shows all cameras along the bottom, and Cameras shows them big.
+The pictures on this page come from a real Blender and a real hub. The phone, the iPad and the motion base in them are scripts.
 
-Several devices can be on stage together. Each camera has one operator and anyone can watch, or ask for control. If your Wi-Fi drops, the hub keeps your camera for ten seconds and a recording keeps going.
+The iPhone and iPad app is a separate product and its code is not public. It is not in the App Store yet.
 
-In Blender, select any object and tick "Put on stage" to move it like a camera. To put any other number on a wheel, right-click it in Blender and choose "Put on MotionStage".
-
-## The hub page
-
-Click Hub page in Blender's MotionStage tab and a browser opens with the live picture, every take you have and the hub's settings. Use it as a monitor, or as the place to go through takes at the end of the day.
-
-- **Live** is black. The row below has the takes of this shot, and the cameras on the right. Click a camera to see it. R records.
-- **Review** is gray. Click any take to play it, and the small live picture in the corner takes you back. Space plays, the arrow keys go frame by frame, `[` and `]` go to the take before and after, `{` and `}` to the shot before and after.
-- The grid button, or D, shows all takes by day and shot. Search them, tick some and send them to Blender, rename them or export them as movies, USD camera paths or a shot list. Circled takes, notes and takes with trouble each have a filter.
-- **Compare** puts two takes side by side or one over the other.
-- **The big screen** is a second window for a TV or projector with only the picture and big text. M shows the take you are looking at there.
-- Click the stage name at the top right for devices. You can give a camera to somebody, see who has a bad connection, and let in a phone that has no code yet.
-
-Hover any icon to see its name and key. The hub saves a movie of every camera you move, whether somebody watches it or not. They are in `motionstage_takes` next to your .blend file.
-
-## How it fits together
-
-```
-iPhone, iPad  <-- QUIC, one UDP port -->  hub  <-- loopback -->  Blender add-on
-                                           ^
-                                           +---- loopback ---->  hub page in a browser
-```
+## What is in here
 
 | Folder | What is in it |
 |---|---|
 | `PROTOCOL.md` | Everything that goes over the wire |
-| `hub/` | The hub, in Rust. It owns the stage, the camera rigs, takes, movies, pairing and video encoding. The hub page is in `hub/web` |
-| `python/` | Python package for hosts and scripts, with the hub inside. `motionstage.check` tests an integration with a pretend phone |
-| `cpp/` | The same for C++, in two files, for Unreal plugins and the Houdini HDK |
-| `examples/tiny_host.py` | A host with no 3D software behind it |
+| `hub/` | The hub, in Rust. The hub page is in `hub/web` |
+| `python/` | The Python client, with the hub inside |
+| `cpp/` | The C++ client, in two files |
+| `examples/` | The examples from above |
+| `docs/` | Guides for people who write integrations, film or make a release |
 
-The hub is a separate program. The add-on starts it and it exits when Blender does. A crash in one does not take the other down, and it saves the take you were recording.
-
-The protocol only grows, so old and new versions work together. `PROTOCOL.md` has the rules.
+The hub is a program of its own. The host starts it and it exits when the host does. If your 3D software crashes, the hub still saves the take you were recording.
 
 ## Packages
 
@@ -78,7 +118,7 @@ The protocol only grows, so old and new versions work together. `PROTOCOL.md` ha
 scripts/build_sdk.py        # the Python package and the C++ client, both with the hub inside
 ```
 
-It writes to `dist/`, for the system you run it on. `docs/releasing.md` is the list for a release.
+That needs Rust and uv. It writes to `dist/`, for the system you run it on. `docs/releasing.md` is the list for a release.
 
 ## Tests
 
@@ -90,16 +130,20 @@ You need uv, and CMake for the C++ client.
 (cd python && uv run --with pytest --with aioquic python -m pytest)
 ```
 
+GitHub runs them on macOS, Windows and Linux. The one with the Arduino sketch skips Windows.
+
 ## Known limits
 
-- The hub has only run on an Apple silicon Mac. The Windows and Linux encoder and discovery code passes its tests on a Mac, but nobody has tried it on those systems.
-- The C++ client has only been compiled on a Mac, and nobody has put it in Unreal or Houdini yet.
-- Marks and saved positions disappear when you stop the stage.
-- Nobody has tried the app on a real iPhone, iPad or Wi-Fi network yet. It has run in the iOS 26.0 simulators against a real Blender.
-- Timecode is the time of day on the computer. The app cannot read timecode from other gear.
+- Nobody has tried the app on a real iPhone, iPad or Wi-Fi network yet. It has run in the iOS simulator against a real Blender.
+- Nobody has filmed on Windows or Linux yet. The tests pass there.
+- Nobody has put the C++ client in Unreal or Houdini yet.
+- The hardware example has not run on a real Arduino or Pi. Its tests run the sketch on a computer.
+- A device cannot change the values of a camera that another device is flying, so a separate focus wheel does not work yet.
 - One hub takes one host.
+- Marks and saved positions disappear when you stop the stage.
+- Timecode is the time of day on the computer. Nothing reads timecode from other gear yet.
 - The hub page only opens on the computer the hub runs on, and it has only run in Chrome.
-- A movie takes up to 1.3 MB a second at 1080p. Nothing cleans up old movies.
+- A movie takes about 1.3 MB a second at 1080p and 24 frames a second, and more at higher frame rates. Nothing cleans up old movies.
 
 ## License
 

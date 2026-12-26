@@ -11,7 +11,7 @@ The hub does the rest. It handles pairing, networking, smoothing, scale, axis lo
 
 There is a client for Python and one for C++, and they work the same way. The guide shows Python. [In C++](#in-c) has the differences.
 
-`examples/tiny_host.py` is a whole host in about 80 lines, and `cpp/examples/tiny_host.cpp` is the same thing in C++. Run one, connect the app or the pretend phone from [Check your work](#check-your-work), then come back here. Paths in this guide are the ones in https://github.com/paxsonsa/MotionStage.
+`examples/tiny_host.py` is a whole host in about 80 lines, and `cpp/examples/tiny_host.cpp` is the same thing in C++. If your software speaks neither, `examples/bare_host.py` shows the bare messages with nothing but a socket. Run one, connect the app or the pretend phone from [Check your work](#check-your-work), then come back here. Paths in this guide are the ones in https://github.com/paxsonsa/MotionStage.
 
 ## Start a hub
 
@@ -23,7 +23,7 @@ hub = HubProcess(name="My scene", data_dir="/somewhere/that/stays")
 host = Host("Houdini 21", hub.info)
 ```
 
-The hub is a program of its own, and the `motionstage` package has it inside. Ship it with your plugin, so people install one thing. If you keep it somewhere else, pass its path first. Keep the same `data_dir` between runs. The hub's certificate and paired devices live there, and a new folder means everyone has to pair again.
+The hub is a program of its own, and the `motionstage` package has it inside. Ship it with your plugin, so people install one thing. If you keep it somewhere else, pass its path first. Keep the same `data_dir` between runs. The hub's certificate and paired devices live there, and a new folder means everyone has to pair again. Two hubs can use the folder at the same time, for example when somebody has two scenes open. A phone that has paired with one then gets into the other too.
 
 The package is not on PyPI yet. Until it is, run `scripts/build_sdk.py` and install the wheel it puts in `dist/`.
 
@@ -73,7 +73,9 @@ def on_patch(ops):
 host.on_patch = on_patch
 ```
 
-When an artist moves a camera in your DCC, send it with `host.send_pose(handle, seq, 0, position, rotation)`. When they change a lens, use `host.put`. The hub ignores your poses for a subject while a device is flying it.
+When an artist moves a camera in your DCC, send it with `host.send_pose(handle, seq, 0, position, rotation)`. Ten times a second is enough. When they change a lens, use `host.put`. The hub ignores your poses for a subject while a device is flying it.
+
+Subjects in `host.stage["motion"]` have a machine following them, like a motion base that leans with a car. Send those on every tick in which they moved, even if an animation moved them.
 
 ## Send pictures
 
@@ -180,7 +182,7 @@ The names are the ones from Python. These things are different:
 - `host.handle("cam1")` and `host.id(1)` translate between your ids and handles.
 - `send_pixels` returns false when the hub is still busy with the last picture. Keep the buffer until `can_send_pixels()` is true again.
 
-We have built this on a Mac so far. The Windows part is written, and nobody has compiled it yet.
+Its tests pass on macOS, Windows and Linux. Nobody has put it in Unreal or Houdini yet.
 
 ## Check your work
 
