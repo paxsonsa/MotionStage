@@ -467,15 +467,19 @@ def test_a_machine_follows_every_movement(s):
         got.extend((p.t, p.position[0], d.hub_now()) for p in d.take_poses() if p.handle == h)
 
     # The scene moves it.
+    sent = [0]
     for i in range(1, 61):
+        sent.append(d.hub_now())
         s.host.send_pose(h, i, 0, (i, 0, 0), (0, 0, 0, 1))
         time.sleep(0.008)
         look()
     s.until(lambda: got and got[-1][1] == 60, every=look)
     assert len(got) > 45, "%d of 60 arrived" % len(got)
     assert all(a[0] < b[0] and a[1] < b[1] for a, b in zip(got, got[1:]))
-    lag = sorted(now - t for t, _, now in got)
-    assert -2_000 < lag[len(lag) // 2] < 20_000, "the time in a pose is when it moved, in hub time"
+    middle = lambda all: sorted(all)[len(all) // 2]
+    assert -2_000 < middle([t - sent[int(x)] for t, x, _ in got]) < 10_000, "the time in a pose is when it moved, in hub time"
+    look_every = middle([b - a for a, b in zip(sent[1:], sent[2:])])  # a busy computer sleeps a lot longer than 8 ms
+    assert middle([now - t for t, _, now in got]) < 15_000 + look_every, "it arrives right away"
     # Standing still, it hears the same place about once a second.
     got.clear()
     s.until(lambda: len(got) == 2, every=look)
@@ -485,8 +489,9 @@ def test_a_machine_follows_every_movement(s):
     operate(s, a)
     got.clear()
     t0 = time.monotonic()
-    s.until(lambda: time.monotonic() - t0 > 0.6, every=lambda: (stream(a, time.monotonic() - t0), look()))
-    assert len(got) > 25 and got[-1][1] > 60.4
+    steps = []
+    s.until(lambda: time.monotonic() - t0 > 0.6, every=lambda: (steps.append(1), stream(a, time.monotonic() - t0), look()))
+    assert len(got) > 0.7 * len(steps) and got[-1][1] > 60.4
     d.request("motion.close", {"subject": "cam1"})
     s.until(lambda: s.host.stage["motion"] == {})
     d.take_poses()
