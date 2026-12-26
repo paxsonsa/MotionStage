@@ -15,7 +15,7 @@ Without the app you can still see it work. `examples/tiny_host.py` is a small ho
 ```bash
 (cd hub && cargo build --release)
 python3 examples/tiny_host.py
-cd python && uv run --with aioquic python -m motionstage.device "motionstage://..."
+cd python && uv run --extra device python -m motionstage.device "motionstage://..."
 ```
 
 ## Using the app
