@@ -1,3 +1,5 @@
+<img src="docs/images/icon.png" width="96" alt="The MotionStage icon, a tilted frame with a level horizon">
+
 # MotionStage
 
 MotionStage is an open protocol for virtual production, and the hub that speaks it. It puts phones, iPads, motion bases and homemade controllers into one live 3D scene, whatever software that scene is in.
@@ -36,7 +38,7 @@ The protocol only grows. We add things and never change or remove them, so an ap
 
 ## Put your software on stage
 
-The Python package is not on PyPI yet. Until it is, run `scripts/build_sdk.py` and `pip install` the wheel from `dist/`. Devices also need `pip install aioquic`.
+The Python package is not on PyPI yet. Until it is, run `scripts/build_sdk.py` and `pip install` the wheel from `dist/`. Devices also need Python 3.10 and `pip install "aioquic>=1.9.1"`.
 
 ```python
 import time
@@ -134,9 +136,9 @@ GitHub runs them on macOS, Windows and Linux. The one with the Arduino sketch sk
 
 ## Known limits
 
-- Nobody has tried the app on a real iPhone, iPad or Wi-Fi network yet. It has run in the iOS simulator against a real Blender.
+- The app has filmed over Wi-Fi with one real iPad. With Blender it has only run in the iOS simulator.
 - Nobody has filmed on Windows or Linux yet. The tests pass there.
-- Nobody has put the C++ client in Unreal or Houdini yet.
+- Nobody has put the C++ client in Houdini yet.
 - The hardware example has not run on a real Arduino or Pi. Its tests run the sketch on a computer.
 - A device cannot change the values of a camera that another device is flying, so a separate focus wheel does not work yet.
 - One hub takes one host.
@@ -148,5 +150,7 @@ GitHub runs them on macOS, Windows and Linux. The one with the Arduino sketch sk
 ## License
 
 Apache License 2.0, see `LICENSE`. You can use all of this for anything, paid work included, change it and pass it on. If you ship it or build on it, keep the copyright lines and pass on the `LICENSE` and `NOTICE` files.
+
+The MotionStage name and icon are not part of that. Use them to talk about MotionStage, and pick your own if you ship a changed version.
 
 The app is not part of this. It is Copyright 2026 Andrew Paxson, all rights reserved. The Blender add-on is under the GPL 3.0 or later.

@@ -25,7 +25,7 @@ python3 examples/hardware/road.py
 Give the link to the bridge in a second terminal. The quotes matter.
 
 ```bash
-uv run --with aioquic python examples/hardware/bridge.py "motionstage://..." --follow Car --front=-z --up y
+uv run --with "aioquic>=1.9.1" python examples/hardware/bridge.py "motionstage://..." --follow Car --front=-z --up y
 ```
 
 Without a board it draws the three axes:
@@ -52,11 +52,11 @@ A plain ESP32 board needs other pins, because its memory uses 9 to 11. Try servo
 
 ## Run it on a Raspberry Pi
 
-Use a 64-bit Raspberry Pi OS.
+Use a 64-bit Raspberry Pi OS with Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/paxsonsa/MotionStage && cd MotionStage
-python3 -m venv ~/stage && ~/stage/bin/pip install aioquic
+python3 -m venv ~/stage && ~/stage/bin/pip install "aioquic>=1.9.1"
 ~/stage/bin/python examples/hardware/bridge.py "motionstage://..." --follow Car --port /dev/ttyACM0
 ```
 

@@ -182,7 +182,7 @@ The names are the ones from Python. These things are different:
 - `host.handle("cam1")` and `host.id(1)` translate between your ids and handles.
 - `send_pixels` returns false when the hub is still busy with the last picture. Keep the buffer until `can_send_pixels()` is true again.
 
-Its tests pass on macOS, Windows and Linux. Nobody has put it in Unreal or Houdini yet.
+Its tests pass on macOS, Windows and Linux. Nobody has put it in Houdini yet.
 
 ## Check your work
 
