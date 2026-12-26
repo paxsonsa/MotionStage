@@ -2,7 +2,7 @@
 use bytes::Bytes;
 use glam::DVec3;
 use serde_json::{json, Map, Value};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, Weak};
@@ -56,6 +56,8 @@ struct Conn {
     /// Distinguishes this connection from an older one with the same id.
     epoch: u64,
     viewing: BTreeMap<Id, (u32, u32)>,
+    /// Subjects whose every movement it wants, usually to move something real.
+    following: BTreeSet<Id>,
     last_seq: Option<u32>,
     /// Hub time minus device time, estimated from the fastest samples.
     offset: Option<(i64, u64)>,
@@ -217,6 +219,7 @@ impl Hub {
         }
         if let Some(old) = c.conns.remove(id) {
             old.out.close();
+            c.count_viewers(); // the new link has not asked for anything yet
         }
         c.gone.remove(id);
         c.epoch += 1;
@@ -249,7 +252,7 @@ impl Hub {
         w.as_object_mut().unwrap().extend(extra.as_object().cloned().unwrap_or_default());
         out.control(wire::json(&w));
         c.conns.insert(id.into(), Conn {
-            out, role, epoch, viewing: BTreeMap::new(), last_seq: None, offset: None, shown: HashMap::new(), last_pose: 0,
+            out, role, epoch, viewing: BTreeMap::new(), following: BTreeSet::new(), last_seq: None, offset: None, shown: HashMap::new(), last_pose: 0,
         });
         self.tell_desks(&mut c);
         self.work.notify_one();
@@ -630,26 +633,32 @@ impl Core {
         self.seq = self.seq.wrapping_add(1);
         let b = PoseSample { handle, flags: 0, seq: self.seq, t: device_t, pose: pose.wire() }.encode();
         self.conns.values().filter(|k| k.role == Role::Host).for_each(|k| k.out.pose(handle, b));
-        self.show(subject, now);
+        self.show(subject, t, now);
         if let Some(tr) = self.recorder.as_mut().and_then(|r| r.tracks.get_mut(subject)) {
             tr.pose(t, pose);
         }
     }
 
     /// Tell everyone who sees this camera where it is. They read it off, so a few times a second is plenty.
+    /// A machine that follows it gets every movement, with the hub time `t` it happened at.
     /// Once a second it goes out again, because it may have been lost on the way.
-    fn show(&mut self, subject: &str, now: u64) {
+    fn show(&mut self, subject: &str, t: u64, now: u64) {
         let (Some(s), Some(&pose)) = (self.stage.subjects.get(subject), self.poses.get(subject)) else { return };
-        for k in self.conns.values_mut().filter(|k| k.viewing.contains_key(subject)) {
+        for k in self.conns.values_mut() {
+            let follows = k.following.contains(subject);
+            if !follows && !k.viewing.contains_key(subject) {
+                continue;
+            }
             let wait = match k.shown.get(&s.handle) {
                 Some((_, p)) if *p == pose => 900_000,
-                Some(_) => VIEW_POSE_US,
-                None => 0,
+                Some(_) if !follows => VIEW_POSE_US,
+                _ => 0,
             };
             if now - k.shown.get(&s.handle).map_or(0, |x| x.0) >= wait {
                 k.shown.insert(s.handle, (now, pose));
                 self.seq = self.seq.wrapping_add(1);
-                k.out.pose(s.handle, PoseSample { handle: s.handle, flags: 0, seq: self.seq, t: 0, pose: pose.wire() }.encode());
+                let t = if follows { t } else { 0 };
+                k.out.pose(s.handle, PoseSample { handle: s.handle, flags: 0, seq: self.seq, t, pose: pose.wire() }.encode());
             }
         }
     }
@@ -661,7 +670,7 @@ impl Core {
             None => {}
         }
         self.poses.insert(subject.into(), pose);
-        self.show(subject, now);
+        self.show(subject, now, now);
         // Without poses so far, only its values are in the take, and it moves by its own animation.
         if let Some(tr) = self.recorder.as_mut().and_then(|r| r.tracks.get_mut(subject)).filter(|t| !t.poses.is_empty()) {
             tr.pose(now, pose);
@@ -778,6 +787,10 @@ impl Core {
         }
         self.encoders.retain(|k, _| self.sizes.contains_key(k));
         self.stage.views = views;
+        self.stage.motion.clear();
+        for s in self.conns.values().flat_map(|k| &k.following) {
+            *self.stage.motion.entry(s.clone()).or_default() += 1;
+        }
     }
 
     fn handle(&mut self, id: &str, role: Role, method: &str, p: &Value, now: u64) -> Reply {
@@ -1029,7 +1042,7 @@ impl Core {
                     k.out.start_video(handle);
                 }
                 self.conns.get_mut(id).unwrap().shown.remove(&handle);
-                self.show(&s, now);
+                self.show(&s, now, now);
                 self.count_viewers();
                 if let Some(e) = self.encoders.get(&(s, role)) {
                     e.encoder.want_key();
@@ -1045,6 +1058,21 @@ impl Core {
                 if let Some(e) = self.encoders.get(&(need(p, "subject")?.into(), role)) {
                     e.encoder.want_key();
                 }
+                Ok(json!({}))
+            }
+            "motion.open" if !host => {
+                let s = self.subject(p)?;
+                let handle = self.stage.subjects[&s].handle;
+                let k = self.conns.get_mut(id).unwrap();
+                k.following.insert(s.clone());
+                k.shown.remove(&handle);
+                self.show(&s, now, now);
+                self.count_viewers();
+                Ok(json!({"handle": handle}))
+            }
+            "motion.close" if !host => {
+                self.conns.get_mut(id).unwrap().following.remove(need(p, "subject")?);
+                self.count_viewers();
                 Ok(json!({}))
             }
             "timeline.play" => {
@@ -1291,7 +1319,7 @@ impl Core {
         self.poses.remove(id);
         self.marks.retain(|k, _| k.0 != id);
         self.moves.retain(|k, _| k.0 != id);
-        self.conns.values_mut().for_each(|k| { k.viewing.remove(id); });
+        self.conns.values_mut().for_each(|k| { k.viewing.remove(id); k.following.remove(id); });
         self.count_viewers();
     }
 
@@ -1468,7 +1496,7 @@ impl Core {
 
     fn chores(&mut self, now: u64) {
         let seen: Vec<Id> = self.poses.keys().cloned().collect();
-        seen.iter().for_each(|s| self.show(s, now));
+        seen.iter().for_each(|s| self.show(s, now, now));
         let expired: Vec<Id> = self.gone.iter().filter(|g| now - g.1 > GRACE_US).map(|g| g.0.clone()).collect();
         for id in expired {
             self.gone.remove(&id);

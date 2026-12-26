@@ -9,7 +9,8 @@ One hub, one shared document. A device needs one connection and one UDP port.
 
 * The **hub** owns all state, rig maths, recording and video encoding.
 * The **host** is the DCC. It publishes subjects, applies poses, renders views.
-* **Devices** drive subjects, watch views and run the timeline.
+* **Devices** drive subjects, watch views and run the timeline. A phone is one. So is a Raspberry Pi
+  with a knob on it, or a motion base that leans with a car in the scene.
 * The **desk** is the hub page in a browser on the hub's computer. It watches, manages takes and
   decides who may join.
 
@@ -49,13 +50,16 @@ needs no packages.
 * Every picture has its own stream from hub to device. A lost packet holds up that
   one picture. Control, poses and other cameras carry on.
 
-The connection closes after 5 seconds without a word, so send
+The connection closes after 5 seconds without a word, 10 for a host, so send
 `{"t":"ping","at":<your clock>}` every second. The answer is
 `{"t":"pong","at":<same>,"now":<hub clock>}`, both in microseconds.
 
 Allow the hub to open as many streams as it likes. At 30 pictures a second a limit
 of 256 lasts 8 seconds if your QUIC library does not raise it for you.
-Apple's does not.
+Apple's does not, and it starts at 4096 at most, whatever you ask for. Set
+`localMaxStreamsUnidirectional` on the connection's QUIC metadata once pictures
+arrive. A device that runs out gets no more pictures and no error, while everything
+else keeps working.
 
 All binary integers and floats are big endian.
 
@@ -83,7 +87,8 @@ The first message is `hello`:
     {"t":"hello","msp":3,"role":"device","id":"<stable id>","name":"Sam's iPhone",
      "app":"MotionStage iOS 1.0","code":"482913"}
 
-`role` is `device` or `host`. Authenticate with one of
+`role` is `device` or `host`. `id` is 8 to 64 letters, digits or dashes. Make one up the first time and
+keep it, because the token below only works with it. Authenticate with one of
 
 * `code`: the six digit pairing code the host shows,
 * `token`: what a previous `welcome` gave you. Store it and you never pair again,
@@ -146,6 +151,7 @@ effects always arrive before its reply.
         }
       },
       "views": {"<subject id>": {"height": 720, "fps": 30, "viewers": 2}},
+      "motion": {"<subject id>": 1},
       "timeline": {"state": "stopped" | "playing" | "recording", "frame": 1.0, "at": 0,
                    "fps": 24, "start": 1, "end": 250, "loop": true, "autocut": false, "take": null},
       "takes": {"<id>": {"number": 3, "name": "24B_T03", "scene": 24, "shot": "B",
@@ -178,6 +184,9 @@ during a take, and is empty when nothing did. `holes` has every place where moti
 counted in frames from the start of the take. `sent` is true once the take is keyframes in the
 DCC. `films` lists the cameras that have a movie.
 
+`motion` counts the devices that follow every movement of a subject. A host sends a pose every
+time such a subject moves. About ten a second is enough for the others.
+
 `room` is what the big screen shows: a live `subject`, or a `take` with one of its cameras as
 `angle`. `other` is a second take beside it that starts `shift` seconds later. Its clock works like
 the timeline's, in seconds: `t + (now - at) / 1e6 * speed`.
@@ -189,6 +198,10 @@ the timeline's, in seconds: `t + (now - at) / 1e6 * speed`.
     {"t":"ret","id":7,"ok":false,"code":"busy","message":"Sam's iPad is operating Camera"}
 
 Leave out `id` and you get no reply. Use that for dials and sticks.
+
+While a device operates a subject, other devices cannot change its values, its focus or the marks on
+those values, and cannot send it to a saved position. They get `busy`. Saving and dropping positions
+works for everybody.
 
 | method | params | notes |
 |---|---|---|
@@ -209,6 +222,7 @@ Leave out `id` and you get no reply. Use that for dials and sticks.
 | `slate.set` | scene, shot, take | names the next take |
 | `view.open` `view.close` | subject, height, fps | start or stop receiving video and where that camera is |
 | `view.key` | subject | ask for a keyframe |
+| `motion.open` `motion.close` | subject | every movement of a subject as pose samples, without pictures. Returns its `handle`. Not for hosts, they get these poses anyway |
 | `timeline.play` `timeline.pause` `timeline.seek` | frame | |
 | `timeline.set` | fps, start, end, loop, autocut | `autocut` stops recording at the end |
 | `take.record` `take.cut` | | cut returns the take |
@@ -252,8 +266,24 @@ stop the hub and start it again with the same `--port`. The host lists the ones 
 
 Device to hub: `handle` 0, `t` is the device clock in microseconds. Hub to host:
 the subject's `handle`, `t` copied from the device sample that caused it. Host to
-hub: a subject moved in the DCC. Hub to device: where a camera you are viewing is, a few
-times a second. Drop samples whose `seq` is not newer.
+hub: a subject moved in the DCC. Drop samples whose `seq` is not newer than the last one with the
+same `handle`.
+
+Hub to device, there are two kinds. For a camera you are viewing you get its place a few times a
+second, with `t` 0. For a subject you follow with `motion.open` you get every movement, whoever made
+it, and `t` is the hub time it happened. While it stands still you get the same place about once a
+second, in case the last one was lost. If you lose the connection, call `motion.open` again. Do the
+same when the subject leaves the stage and comes back. It has a new `handle` then.
+
+A machine should not use the newest sample right away. Stay a little behind hub time and go in a
+straight line between the two samples around that moment. A packet that is less late than that does
+not show. Skip a sample whose `t` is not after the one before. That happens when a stick and a phone
+move the subject together.
+
+While a take plays and `take.get` has poses for that subject, you have the whole move and the timeline
+has the clock, so you do not need the samples. A subject that only has its own animation has no poses
+in the take, so keep using the samples for it. `examples/hardware/bridge.py` does all of this and stays
+80 ms behind.
 
 ## Picture (kind 3)
 
@@ -308,7 +338,7 @@ recorded, `views` also has the cameras that are being filmed, whether somebody w
 
 ## Take files
 
-`<takes_dir>/<name>.mstake` is plain JSON, one value per timeline frame:
+`<takes_dir>/take_<number>_<id>.mstake` is plain JSON, one value per timeline frame:
 
     {"msp":3,"id":"...","name":"24B_T03","scene":24,"shot":"B","tc":51723.4,"fps":24,"start":1,"frames":120,
      "subjects":{"cam1":{"name":"Camera","kind":"camera",

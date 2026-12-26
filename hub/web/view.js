@@ -474,6 +474,7 @@ function qr() {
   return `<svg class="qrcode" role="img" aria-label="Pairing code to scan" viewBox="0 0 ${rows.length + 4} ${rows.length + 4}" shape-rendering="crispEdges"><path d="M0 0h999v999H0z" fill="#fff"/><path d="${d}"/></svg>`
 }
 const code = () => (Link.desk ? Link.desk.pairing.code : '').replace(/^(\d{3})(\d{3})$/, '$1 $2')
+const copyLink = () => ib('copylink', 'copy', 'Copy the link, for a Raspberry Pi or a script')
 const address = () => Link.desk ? Link.desk.pairing.address : ''
 const hurt = d => takes.filter(t => !t.day && t.holes.some(h => h.who === d.name)).reverse()
 function side() {
@@ -481,7 +482,7 @@ function side() {
   if (st !== 'side' && st !== 'first') return
   el.className = st === 'first' ? 'code' : ''
   at(el, st === 'first' ? { width: CODE, right: S.W - R.x - R.w, height: R.h } : { width: R.side, right: '', height: '' })
-  if (st === 'first') return put(el, `<h2>Scan with the MotionStage app</h2>${qr()}<div class="by" data-tip="Or type this in the app">${I('keyboard', 22)}<div><span class="mid">${address()}</span><b>${code()}</b></div></div>`)
+  if (st === 'first') return put(el, `<h2>Scan with the MotionStage app</h2>${qr()}<div class="by" data-tip="Or type this in the app">${I('keyboard', 22)}<div><span class="mid">${address()}</span><b>${code()}</b></div>${copyLink()}</div>`)
   const d = Stage.devices.find(o => o.id === S.about)
   if (S.panel === 'trouble' && !d) S.panel = 'stage'
   if (put(el, S.panel === 'trouble' ? troublePanel(d) : stagePanel())) {
@@ -516,7 +517,7 @@ function stagePanel() {
     return `<div class="${d.online || d.moves ? '' : 'away'}"><button class="grow by" data-do="trouble:${d.id}">${I(glyph(d), 20)}<span><b>${esc(d.name)}</b><span class="by ${ill === 'weak' ? 'am' : ill || 'mid'}" data-tip="${esc(d.online ? what : d.moves ? 'Link lost' : 'Not here')}">${ill ? I(ill, 13) : ''}${facts}</span></span></button>${
       rec ? '' : d.online ? `<span class="pick">${Stage.cams.slice(0, 4).map(c => `<button data-do="letter:${c.id}:${d.id}" class="${d.moves === c.id ? 'on' : ''}"${tipped(d.moves === c.id ? `Take camera ${c.id} away` : `Give it camera ${c.id}`)}>${c.id}</button>`).join('')}</span>` : btn('forget:' + d.id, 'Forget', 'btn small')}</div>`
   }).join('') + '</div>'
-  return asks ? h : h + `<div class="qr" data-tip="Scan with the app, or type the code">${qr()}<div>${I('pair', 26)}<b>${code()}</b></div></div>`
+  return asks ? h : h + `<div class="qr" data-tip="Scan with the app, or type the code">${qr()}<div>${I('pair', 26)}<span class="by"><b>${code()}</b>${copyLink()}</span></div></div>`
 }
 
 // ---------- under the picture: settings, or how the connections have been ----------

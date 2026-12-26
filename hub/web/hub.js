@@ -264,6 +264,7 @@ const ACT = {
     else if (h) S.move = { id, cam }
     else give(cam, id)
   },
+  copylink: () => navigator.clipboard.writeText(Link.desk.pairing.url).then(() => toast('Link copied'), () => toast('The browser did not let me copy it')),
   forget: async id => { const d = Stage.devices.find(d => d.id === id); if (d && await tell('hub.forget', { device: id })) toast(`${d.name} needs the code next time`) },
   letin: async c => {
     const a = Stage.asks

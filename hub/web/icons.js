@@ -24,6 +24,7 @@ const ICON = {
   find: '<circle cx="10" cy="8.5" r="6.8"/><path d="M15 13.5l6 5.5"/>',
   slate: '<path d="M2 8.5h20v10.5H2zM2 8.5L1.2 4.8 20.6 1l.8 3.7zM7.3 3.8l3 3.2M13.6 2.5l3 3.2"/>',
   phone: '<path d="M7 1h10v18H7zM10.5 16h3"/>', tablet: '<path d="M1.5 2.5h21v15h-21zM19.3 8.5v3"/>', nobody: '<path d="M7 1h10v18H7z" stroke-dasharray="3 2.5"/>',
+  copy: '<path d="M8.5 1h11v13h-11zM15.5 14v5h-11V6h4"/>',
   pair: '<path d="M2.5 1h10v18h-10zM6 16h3M19 6.5v7M15.5 10h7"/>',
   eye: '<path d="M1 10s4-6.8 11-6.8S23 10 23 10s-4 6.8-11 6.8S1 10 1 10z"/><circle cx="12" cy="10" r="3"/>',
   good: '<path d="M4 19v-4M9.3 19v-8M14.7 19V7M20 19V2.5" stroke-width="3"/>',

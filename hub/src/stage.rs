@@ -19,6 +19,8 @@ pub struct Stage {
     pub clients: BTreeMap<Id, Client>,
     pub rigs: BTreeMap<Id, Rig>,
     pub views: BTreeMap<Id, View>,
+    /// How many devices follow every movement of a subject.
+    pub motion: BTreeMap<Id, u32>,
     pub timeline: Timeline,
     pub takes: BTreeMap<Id, Take>,
     /// What happens in a shot, by scene and shot such as `24B`.

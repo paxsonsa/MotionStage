@@ -4,8 +4,10 @@ import time
 
 import pytest
 
-from motionstage import CallFailed, Host, LinkClosed, space
+from motionstage import CallFailed, Host, HubProcess, LinkClosed, space
 from motionstage.host import camera
+
+from conftest import HUB
 
 
 def stream(d, x=0.0):
@@ -450,3 +452,65 @@ def test_a_watcher_knows_where_the_camera_is(s):
         s.host.send_pose(h, 2 + i, 0, (i, 0, 0), (0, 0, 0, 1))
         time.sleep(0.004)
     s.until(lambda: at.get(h) == (19, 0, 0), every=look)
+
+
+def test_a_machine_follows_every_movement(s):
+    """A camera head or a motion base wants all of it, on time, and no pictures."""
+    h = s.host.handles["cam1"]
+    d = s.device("Buck")
+    assert d.request("motion.open", {"subject": "cam1"}) == {"handle": h}
+    s.until(lambda: s.host.stage["motion"] == {"cam1": 1})
+    assert s.host.stage["views"] == {}  # nobody has to render anything
+    got = []
+
+    def look():
+        got.extend((p.t, p.position[0], d.hub_now()) for p in d.take_poses() if p.handle == h)
+
+    # The scene moves it.
+    for i in range(1, 61):
+        s.host.send_pose(h, i, 0, (i, 0, 0), (0, 0, 0, 1))
+        time.sleep(0.008)
+        look()
+    s.until(lambda: got and got[-1][1] == 60, every=look)
+    assert len(got) > 45, "%d of 60 arrived" % len(got)
+    assert all(a[0] < b[0] and a[1] < b[1] for a, b in zip(got, got[1:]))
+    lag = sorted(now - t for t, _, now in got)
+    assert -2_000 < lag[len(lag) // 2] < 20_000, "the time in a pose is when it moved, in hub time"
+    # Standing still, it hears the same place about once a second.
+    got.clear()
+    s.until(lambda: len(got) == 2, every=look)
+    assert got[0][1] == got[1][1] == 60 and 700_000 < got[1][0] - got[0][0] < 1_300_000
+    # A phone moves it.
+    a = s.device("Phone")
+    operate(s, a)
+    got.clear()
+    t0 = time.monotonic()
+    s.until(lambda: time.monotonic() - t0 > 0.6, every=lambda: (stream(a, time.monotonic() - t0), look()))
+    assert len(got) > 25 and got[-1][1] > 60.4
+    d.request("motion.close", {"subject": "cam1"})
+    s.until(lambda: s.host.stage["motion"] == {})
+    d.take_poses()
+    stream(a, 5)
+    time.sleep(0.05)
+    assert not d.take_poses()
+    # It is forgotten when the machine leaves.
+    d.request("motion.open", {"subject": "cam1"})
+    d.close()
+    s.until(lambda: s.host.stage["motion"] == {}, timeout=7)
+
+
+def test_a_device_that_comes_back_starts_with_a_clean_slate(s):
+    """It can be back before the hub noticed that it was gone."""
+    d = s.device("Buck")
+    d.request("motion.open", {"subject": "cam1"})
+    d.request("view.open", {"subject": "cam1", "height": 180, "fps": 10})
+    s.until(lambda: s.host.stage["motion"] and s.host.stage["views"])
+    again = s.device("Buck", device_id=d.client_id, token=d.token)
+    assert again.stage["motion"] == {} == again.stage["views"]
+    s.until(lambda: s.host.stage["motion"] == {} == s.host.stage["views"])
+
+
+def test_a_hub_that_cannot_start_says_why(tmp_path):
+    (tmp_path / "file").write_text("")
+    with pytest.raises(RuntimeError, match="did not start. cannot create .*file"):
+        HubProcess(HUB, data_dir=tmp_path / "file/data")
